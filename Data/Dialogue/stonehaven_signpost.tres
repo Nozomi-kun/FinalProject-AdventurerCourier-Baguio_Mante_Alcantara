@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Signpost"
+lines = {
+"start": PackedStringArray("Stonehaven - north-east over Ashen Ridge.", "Goblins at the foot, wolves in the den, bandits at the roadblock. Bring every potion you own."),
+"fort": PackedStringArray("Old Watch Fort - abandoned. Smugglers use the cellar.", "A trail leads south from the road."),
+"graves": PackedStringArray("Fallen Watch - the garrison that never came home.", "The ground here does not stay still. Keep moving.")
+}

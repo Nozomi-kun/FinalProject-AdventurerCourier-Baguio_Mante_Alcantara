@@ -1,0 +1,4365 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/level_3_stonehaven.gd" id="script_level"]
+[ext_resource type="Script" path="res://Scripts/Objects/ambush_zone.gd" id="script_ambush"]
+[ext_resource type="Script" path="res://Scripts/Levels/lobby_exit.gd" id="script_exit"]
+[ext_resource type="Script" path="res://Scripts/UI/mission_results.gd" id="script_results"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Tilesets/Grass_Middle.png" id="tex_grass"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Tilesets/Dirt_Middle.png" id="tex_dirt"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Tilesets/trees & bushes/Oak_Tree.png" id="tex_oak"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Props/Static/Rocks.png" id="tex_rocks"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Ruins/Brown_ruins1.png" id="tex_fort"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Ruins/Blue-gray_ruins1.png" id="tex_shrine"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Ruins/Brown-gray_ruins2.png" id="tex_arch"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Ruins/Brown_ruins3.png" id="tex_pillar"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/player.tscn" id="scn_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/warden_lyra.tscn" id="scn_warden"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/delivery_zone.tscn" id="scn_zone"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/signpost.tscn" id="scn_sign"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/cache_chest.tscn" id="scn_chest"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/potion_pickup.tscn" id="scn_potion"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/barricade.tscn" id="scn_barricade"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/Enemies/goblin_raider.tscn" id="scn_goblin"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/Enemies/forest_wolf.tscn" id="scn_wolf"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/Enemies/road_bandit.tscn" id="scn_bandit"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/Enemies/skeleton_warrior.tscn" id="scn_skel"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/Enemies/bandit_captain.tscn" id="scn_warlord"]
+[ext_resource type="Resource" path="res://Data/Enemies/bandit_warlord.tres" id="stats_warlord"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="scn_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Touch/touch_controls.tscn" id="scn_touch"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/training_hud.tscn" id="scn_mhud"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/pause_menu.tscn" id="scn_pause"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/dialogue_box.tscn" id="scn_dialogue"]
+[ext_resource type="Resource" path="res://Data/Dialogue/stonehaven_signpost.tres" id="res_sign"]
+[ext_resource type="Resource" path="res://Data/Dialogue/warden_lyra.tres" id="res_warden"]
+
+[sub_resource type="RectangleShape2D" id="R0"]
+size = Vector2(3872, 368)
+
+[sub_resource type="RectangleShape2D" id="R1"]
+size = Vector2(2704, 16)
+
+[sub_resource type="RectangleShape2D" id="R2"]
+size = Vector2(912, 16)
+
+[sub_resource type="RectangleShape2D" id="R3"]
+size = Vector2(2640, 16)
+
+[sub_resource type="RectangleShape2D" id="R4"]
+size = Vector2(832, 16)
+
+[sub_resource type="RectangleShape2D" id="R5"]
+size = Vector2(1456, 16)
+
+[sub_resource type="RectangleShape2D" id="R6"]
+size = Vector2(576, 16)
+
+[sub_resource type="RectangleShape2D" id="R7"]
+size = Vector2(176, 16)
+
+[sub_resource type="RectangleShape2D" id="R8"]
+size = Vector2(768, 16)
+
+[sub_resource type="RectangleShape2D" id="R9"]
+size = Vector2(1104, 16)
+
+[sub_resource type="RectangleShape2D" id="R10"]
+size = Vector2(496, 16)
+
+[sub_resource type="RectangleShape2D" id="R11"]
+size = Vector2(720, 16)
+
+[sub_resource type="RectangleShape2D" id="R12"]
+size = Vector2(992, 16)
+
+[sub_resource type="RectangleShape2D" id="R13"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="R14"]
+size = Vector2(656, 16)
+
+[sub_resource type="RectangleShape2D" id="R15"]
+size = Vector2(896, 16)
+
+[sub_resource type="RectangleShape2D" id="R16"]
+size = Vector2(592, 16)
+
+[sub_resource type="RectangleShape2D" id="R17"]
+size = Vector2(800, 16)
+
+[sub_resource type="RectangleShape2D" id="R18"]
+size = Vector2(432, 16)
+
+[sub_resource type="RectangleShape2D" id="R19"]
+size = Vector2(304, 16)
+
+[sub_resource type="RectangleShape2D" id="R20"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="R21"]
+size = Vector2(256, 16)
+
+[sub_resource type="RectangleShape2D" id="R22"]
+size = Vector2(400, 16)
+
+[sub_resource type="RectangleShape2D" id="R23"]
+size = Vector2(512, 16)
+
+[sub_resource type="RectangleShape2D" id="R24"]
+size = Vector2(688, 16)
+
+[sub_resource type="RectangleShape2D" id="R25"]
+size = Vector2(608, 16)
+
+[sub_resource type="RectangleShape2D" id="R26"]
+size = Vector2(1168, 16)
+
+[sub_resource type="RectangleShape2D" id="R27"]
+size = Vector2(16, 192)
+
+[sub_resource type="RectangleShape2D" id="R28"]
+size = Vector2(1008, 16)
+
+[sub_resource type="RectangleShape2D" id="R29"]
+size = Vector2(1264, 16)
+
+[sub_resource type="RectangleShape2D" id="R30"]
+size = Vector2(1632, 16)
+
+[sub_resource type="RectangleShape2D" id="R31"]
+size = Vector2(1472, 16)
+
+[sub_resource type="RectangleShape2D" id="R32"]
+size = Vector2(16, 288)
+
+[sub_resource type="RectangleShape2D" id="R33"]
+size = Vector2(1664, 16)
+
+[sub_resource type="RectangleShape2D" id="R34"]
+size = Vector2(1600, 16)
+
+[sub_resource type="RectangleShape2D" id="R35"]
+size = Vector2(1712, 16)
+
+[sub_resource type="RectangleShape2D" id="R36"]
+size = Vector2(1856, 16)
+
+[sub_resource type="RectangleShape2D" id="R37"]
+size = Vector2(1776, 16)
+
+[sub_resource type="RectangleShape2D" id="R38"]
+size = Vector2(1984, 144)
+
+[sub_resource type="RectangleShape2D" id="R39"]
+size = Vector2(1792, 128)
+
+[sub_resource type="RectangleShape2D" id="R40"]
+size = Vector2(1728, 144)
+
+[sub_resource type="RectangleShape2D" id="R41"]
+size = Vector2(1920, 144)
+
+[sub_resource type="RectangleShape2D" id="R42"]
+size = Vector2(3872, 64)
+
+[sub_resource type="RectangleShape2D" id="R43"]
+size = Vector2(16, 336)
+
+[node name="Level3Stonehaven" type="Node2D"]
+texture_filter = 1
+script = ExtResource("script_level")
+signpost_dialogue = ExtResource("res_sign")
+guard_dialogue = ExtResource("res_warden")
+
+[node name="NightTint" type="CanvasModulate" parent="."]
+color = Color(0.56, 0.62, 0.9, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Grass" type="Sprite2D" parent="Ground"]
+modulate = Color(0.74, 0.8, 0.76, 1)
+texture = ExtResource("tex_grass")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1024)
+
+[node name="Road" type="Node2D" parent="Ground"]
+
+[node name="d0" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2688, 352)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 16)
+
+[node name="d1" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2624, 368)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 400, 16)
+
+[node name="d2" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(816, 384)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 304, 16)
+
+[node name="d3" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2576, 384)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 16)
+
+[node name="d4" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3664, 384)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="d5" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(752, 400)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 688, 16)
+
+[node name="d6" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2544, 400)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 608, 16)
+
+[node name="d7" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3648, 400)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 192, 16)
+
+[node name="d8" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(704, 416)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 16)
+
+[node name="d9" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2496, 416)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 16)
+
+[node name="d10" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3616, 416)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 16)
+
+[node name="d11" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(640, 432)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 912, 16)
+
+[node name="d12" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2448, 432)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1392, 16)
+
+[node name="d13" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(576, 448)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1008, 16)
+
+[node name="d14" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2384, 448)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1456, 16)
+
+[node name="d15" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 464)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1616, 16)
+
+[node name="d16" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2192, 464)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1648, 16)
+
+[node name="d17" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 480)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1648, 16)
+
+[node name="d18" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2080, 480)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1760, 16)
+
+[node name="d19" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 496)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1696, 16)
+
+[node name="d20" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2000, 496)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1840, 16)
+
+[node name="d21" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 512)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1760, 16)
+
+[node name="d22" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1872, 512)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1968, 16)
+
+[node name="d23" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 528)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 16)
+
+[node name="d24" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 544)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2688, 16)
+
+[node name="d25" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(2944, 544)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 896, 16)
+
+[node name="d26" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 560)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2624, 16)
+
+[node name="d27" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3024, 560)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 816, 16)
+
+[node name="d28" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 576)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 816, 16)
+
+[node name="d29" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1120, 576)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1456, 16)
+
+[node name="d30" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3088, 576)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 752, 16)
+
+[node name="d31" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 592)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 752, 16)
+
+[node name="d32" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1440, 592)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1104, 16)
+
+[node name="d33" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3152, 592)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 688, 16)
+
+[node name="d34" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 608)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 704, 16)
+
+[node name="d35" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1504, 608)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 992, 16)
+
+[node name="d36" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3296, 608)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 544, 16)
+
+[node name="d37" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 624)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 16)
+
+[node name="d38" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1552, 624)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 896, 16)
+
+[node name="d39" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3616, 624)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 16)
+
+[node name="d40" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(0, 640)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 16)
+
+[node name="d41" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1584, 640)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 16)
+
+[node name="d42" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3648, 640)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 192, 16)
+
+[node name="d43" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1616, 656)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 16)
+
+[node name="d44" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3664, 656)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 176, 16)
+
+[node name="d45" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1648, 672)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 432, 16)
+
+[node name="d46" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(3680, 672)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 16)
+
+[node name="d47" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1696, 688)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 304, 16)
+
+[node name="d48" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1760, 704)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 112, 16)
+
+[node name="d49" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1776, 720)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 128)
+
+[node name="d50" type="Sprite2D" parent="Ground/Road"]
+position = Vector2(1712, 848)
+modulate = Color(0.8, 0.78, 0.8, 1)
+texture = ExtResource("tex_dirt")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 144)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="W0" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1920, 168)
+shape = SubResource("R0")
+
+[node name="W1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1336, 360)
+shape = SubResource("R1")
+
+[node name="W2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3400, 360)
+shape = SubResource("R2")
+
+[node name="W3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1304, 376)
+shape = SubResource("R3")
+
+[node name="W4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3440, 376)
+shape = SubResource("R4")
+
+[node name="W5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 392)
+shape = SubResource("R4")
+
+[node name="W6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1848, 392)
+shape = SubResource("R5")
+
+[node name="W7" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3376, 392)
+shape = SubResource("R6")
+
+[node name="W8" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3768, 392)
+shape = SubResource("R7")
+
+[node name="W9" type="CollisionShape2D" parent="Walls"]
+position = Vector2(368, 408)
+shape = SubResource("R8")
+
+[node name="W10" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1992, 408)
+shape = SubResource("R9")
+
+[node name="W11" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3400, 408)
+shape = SubResource("R10")
+
+[node name="W12" type="CollisionShape2D" parent="Walls"]
+position = Vector2(344, 424)
+shape = SubResource("R11")
+
+[node name="W13" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2000, 424)
+shape = SubResource("R12")
+
+[node name="W14" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3456, 424)
+shape = SubResource("R13")
+
+[node name="W15" type="CollisionShape2D" parent="Walls"]
+position = Vector2(312, 440)
+shape = SubResource("R14")
+
+[node name="W16" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2000, 440)
+shape = SubResource("R15")
+
+[node name="W17" type="CollisionShape2D" parent="Walls"]
+position = Vector2(280, 456)
+shape = SubResource("R16")
+
+[node name="W18" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1984, 456)
+shape = SubResource("R17")
+
+[node name="W19" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1904, 472)
+shape = SubResource("R6")
+
+[node name="W20" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1864, 488)
+shape = SubResource("R18")
+
+[node name="W21" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1848, 504)
+shape = SubResource("R19")
+
+[node name="W22" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1816, 520)
+shape = SubResource("R20")
+
+[node name="W23" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2816, 552)
+shape = SubResource("R21")
+
+[node name="W24" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2824, 568)
+shape = SubResource("R22")
+
+[node name="W25" type="CollisionShape2D" parent="Walls"]
+position = Vector2(968, 584)
+shape = SubResource("R19")
+
+[node name="W26" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2832, 584)
+shape = SubResource("R23")
+
+[node name="W27" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1096, 600)
+shape = SubResource("R24")
+
+[node name="W28" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2848, 600)
+shape = SubResource("R25")
+
+[node name="W29" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1104, 616)
+shape = SubResource("R17")
+
+[node name="W30" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2896, 616)
+shape = SubResource("R17")
+
+[node name="W31" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1096, 632)
+shape = SubResource("R2")
+
+[node name="W32" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3032, 632)
+shape = SubResource("R26")
+
+[node name="W33" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-8, 560)
+shape = SubResource("R27")
+
+[node name="W34" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1080, 648)
+shape = SubResource("R28")
+
+[node name="W35" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3016, 648)
+shape = SubResource("R29")
+
+[node name="W36" type="CollisionShape2D" parent="Walls"]
+position = Vector2(800, 664)
+shape = SubResource("R30")
+
+[node name="W37" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2928, 664)
+shape = SubResource("R31")
+
+[node name="W38" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3848, 544)
+shape = SubResource("R32")
+
+[node name="W39" type="CollisionShape2D" parent="Walls"]
+position = Vector2(816, 680)
+shape = SubResource("R33")
+
+[node name="W40" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2880, 680)
+shape = SubResource("R34")
+
+[node name="W41" type="CollisionShape2D" parent="Walls"]
+position = Vector2(840, 696)
+shape = SubResource("R35")
+
+[node name="W42" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2928, 696)
+shape = SubResource("R36")
+
+[node name="W43" type="CollisionShape2D" parent="Walls"]
+position = Vector2(872, 712)
+shape = SubResource("R37")
+
+[node name="W44" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2864, 776)
+shape = SubResource("R38")
+
+[node name="W45" type="CollisionShape2D" parent="Walls"]
+position = Vector2(880, 784)
+shape = SubResource("R39")
+
+[node name="W46" type="CollisionShape2D" parent="Walls"]
+position = Vector2(848, 920)
+shape = SubResource("R40")
+
+[node name="W47" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2896, 920)
+shape = SubResource("R41")
+
+[node name="W48" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1920, 1024)
+shape = SubResource("R42")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(104, 560)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="GuildGateExit" type="Area2D" parent="Exits"]
+position = Vector2(8, 560)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("script_exit")
+target_scene = "res://Scenes/Levels/guild_office.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/GuildGateExit"]
+shape = SubResource("R43")
+
+[node name="Sign" type="Label" parent="Exits/GuildGateExit"]
+offset_left = -6
+offset_top = -48
+offset_right = 58
+offset_bottom = -36
+theme_override_font_sizes/font_size = 8
+text = "< Guild Office"
+
+[node name="AmbushZones" type="Node2D" parent="."]
+
+[node name="A1_GoblinFoot" type="Area2D" parent="AmbushZones"]
+position = Vector2(640, 544)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("script_ambush")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AmbushZones/A1_GoblinFoot"]
+shape = SubResource("R27")
+
+[node name="Barricade" parent="AmbushZones/A1_GoblinFoot" instance=ExtResource("scn_barricade")]
+position = Vector2(256, -64)
+height = 192.0
+
+[node name="Enemies" type="Node2D" parent="AmbushZones/A1_GoblinFoot"]
+
+[node name="Enemy1" parent="AmbushZones/A1_GoblinFoot/Enemies" instance=ExtResource("scn_goblin")]
+position = Vector2(112, -78)
+start_active = false
+
+[node name="Enemy2" parent="AmbushZones/A1_GoblinFoot/Enemies" instance=ExtResource("scn_goblin")]
+position = Vector2(156, -10)
+start_active = false
+
+[node name="Enemy3" parent="AmbushZones/A1_GoblinFoot/Enemies" instance=ExtResource("scn_goblin")]
+position = Vector2(200, -68)
+start_active = false
+
+[node name="A2_WolfDen" type="Area2D" parent="AmbushZones"]
+position = Vector2(1152, 496)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("script_ambush")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AmbushZones/A2_WolfDen"]
+shape = SubResource("R27")
+
+[node name="Barricade" parent="AmbushZones/A2_WolfDen" instance=ExtResource("scn_barricade")]
+position = Vector2(256, 0)
+height = 192.0
+
+[node name="Enemies" type="Node2D" parent="AmbushZones/A2_WolfDen"]
+
+[node name="Enemy1" parent="AmbushZones/A2_WolfDen/Enemies" instance=ExtResource("scn_wolf")]
+position = Vector2(112, -46)
+start_active = false
+
+[node name="Enemy2" parent="AmbushZones/A2_WolfDen/Enemies" instance=ExtResource("scn_wolf")]
+position = Vector2(156, 38)
+start_active = false
+
+[node name="Enemy3" parent="AmbushZones/A2_WolfDen/Enemies" instance=ExtResource("scn_wolf")]
+position = Vector2(200, -4)
+start_active = false
+
+[node name="A3_SmugglersRoadblock" type="Area2D" parent="AmbushZones"]
+position = Vector2(1984, 608)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("script_ambush")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AmbushZones/A3_SmugglersRoadblock"]
+shape = SubResource("R27")
+
+[node name="Barricade" parent="AmbushZones/A3_SmugglersRoadblock" instance=ExtResource("scn_barricade")]
+position = Vector2(256, -48)
+height = 192.0
+
+[node name="Enemies" type="Node2D" parent="AmbushZones/A3_SmugglersRoadblock"]
+
+[node name="Enemy1" parent="AmbushZones/A3_SmugglersRoadblock/Enemies" instance=ExtResource("scn_bandit")]
+position = Vector2(112, -78)
+start_active = false
+
+[node name="Enemy2" parent="AmbushZones/A3_SmugglersRoadblock/Enemies" instance=ExtResource("scn_bandit")]
+position = Vector2(156, 6)
+start_active = false
+
+[node name="Enemy3" parent="AmbushZones/A3_SmugglersRoadblock/Enemies" instance=ExtResource("scn_bandit")]
+position = Vector2(200, -36)
+start_active = false
+
+[node name="A4_FallenWatch" type="Area2D" parent="AmbushZones"]
+position = Vector2(2432, 544)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("script_ambush")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AmbushZones/A4_FallenWatch"]
+shape = SubResource("R27")
+
+[node name="Barricade" parent="AmbushZones/A4_FallenWatch" instance=ExtResource("scn_barricade")]
+position = Vector2(256, -96)
+height = 192.0
+
+[node name="Enemies" type="Node2D" parent="AmbushZones/A4_FallenWatch"]
+
+[node name="Enemy1" parent="AmbushZones/A4_FallenWatch/Enemies" instance=ExtResource("scn_skel")]
+position = Vector2(112, -94)
+start_active = false
+
+[node name="Enemy2" parent="AmbushZones/A4_FallenWatch/Enemies" instance=ExtResource("scn_skel")]
+position = Vector2(156, -26)
+start_active = false
+
+[node name="Enemy3" parent="AmbushZones/A4_FallenWatch/Enemies" instance=ExtResource("scn_skel")]
+position = Vector2(200, -84)
+start_active = false
+
+[node name="A5_WarlordsAmbush" type="Area2D" parent="AmbushZones"]
+position = Vector2(3072, 480)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("script_ambush")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AmbushZones/A5_WarlordsAmbush"]
+shape = SubResource("R27")
+
+[node name="Barricade" parent="AmbushZones/A5_WarlordsAmbush" instance=ExtResource("scn_barricade")]
+position = Vector2(256, 48)
+height = 192.0
+
+[node name="Enemies" type="Node2D" parent="AmbushZones/A5_WarlordsAmbush"]
+
+[node name="Enemy1" parent="AmbushZones/A5_WarlordsAmbush/Enemies" instance=ExtResource("scn_warlord")]
+position = Vector2(112, -14)
+stats = ExtResource("stats_warlord")
+modulate = Color(1, 0.72, 0.72, 1)
+start_active = false
+
+[node name="Enemy2" parent="AmbushZones/A5_WarlordsAmbush/Enemies" instance=ExtResource("scn_bandit")]
+position = Vector2(156, 70)
+start_active = false
+
+[node name="Enemy3" parent="AmbushZones/A5_WarlordsAmbush/Enemies" instance=ExtResource("scn_bandit")]
+position = Vector2(200, 28)
+start_active = false
+
+[node name="Objects" type="Node2D" parent="." groups=["y_sort_objects"]]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("scn_player")]
+position = Vector2(104, 560)
+
+[node name="StonehavenGate" parent="Objects" instance=ExtResource("scn_zone")]
+position = Vector2(3744, 536)
+
+[node name="WardenLyra" parent="Objects" instance=ExtResource("scn_warden")]
+position = Vector2(3792, 542)
+
+[node name="GateLabel" type="Label" parent="Objects"]
+offset_left = 3744
+offset_top = 470
+offset_right = 3840
+offset_bottom = 482
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+text = "Stonehaven Gate"
+
+[node name="SignStart" parent="Objects" instance=ExtResource("scn_sign")]
+position = Vector2(240, 496)
+
+[node name="SignFort" parent="Objects" instance=ExtResource("scn_sign")]
+position = Vector2(1560, 480)
+
+[node name="SignGraves" parent="Objects" instance=ExtResource("scn_sign")]
+position = Vector2(2352, 496)
+
+[node name="SmugglersCache" parent="Objects" instance=ExtResource("scn_chest")]
+position = Vector2(1824, 944)
+gold = 60
+
+[node name="PotionPickup1" parent="Objects" instance=ExtResource("scn_potion")]
+position = Vector2(1480, 536)
+
+[node name="PotionPickup2" parent="Objects" instance=ExtResource("scn_potion")]
+position = Vector2(2860, 420)
+
+[node name="OldWatchFort" type="Sprite2D" parent="Objects"]
+position = Vector2(1660, 498)
+texture = ExtResource("tex_fort")
+centered = false
+offset = Vector2(-56, -100)
+
+[node name="FrostrootShrine" type="Sprite2D" parent="Objects"]
+position = Vector2(2960, 370)
+texture = ExtResource("tex_shrine")
+centered = false
+offset = Vector2(-56, -116)
+
+[node name="RockArch" type="Sprite2D" parent="Objects"]
+position = Vector2(880, 624)
+texture = ExtResource("tex_arch")
+centered = false
+offset = Vector2(-40, -74)
+
+[node name="GatePillar1" type="Sprite2D" parent="Objects"]
+position = Vector2(3792, 392)
+texture = ExtResource("tex_pillar")
+centered = false
+offset = Vector2(-32, -56)
+
+[node name="GatePillar2" type="Sprite2D" parent="Objects"]
+position = Vector2(3792, 648)
+texture = ExtResource("tex_pillar")
+centered = false
+offset = Vector2(-32, -56)
+
+[node name="Grave1" type="Sprite2D" parent="Objects"]
+position = Vector2(2464, 461)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave2" type="Sprite2D" parent="Objects"]
+position = Vector2(2503, 576)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave3" type="Sprite2D" parent="Objects"]
+position = Vector2(2540, 423)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave4" type="Sprite2D" parent="Objects"]
+position = Vector2(2573, 552)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave5" type="Sprite2D" parent="Objects"]
+position = Vector2(2611, 411)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave6" type="Sprite2D" parent="Objects"]
+position = Vector2(2651, 538)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave7" type="Sprite2D" parent="Objects"]
+position = Vector2(2684, 408)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave8" type="Sprite2D" parent="Objects"]
+position = Vector2(2717, 521)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Grave9" type="Sprite2D" parent="Objects"]
+position = Vector2(2753, 392)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree1" type="Sprite2D" parent="Objects"]
+position = Vector2(2574, 240)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree2" type="Sprite2D" parent="Objects"]
+position = Vector2(2592, 236)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree3" type="Sprite2D" parent="Objects"]
+position = Vector2(2694, 237)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock1" type="Sprite2D" parent="Objects"]
+position = Vector2(2828, 224)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree4" type="Sprite2D" parent="Objects"]
+position = Vector2(2957, 235)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree5" type="Sprite2D" parent="Objects"]
+position = Vector2(2977, 232)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree6" type="Sprite2D" parent="Objects"]
+position = Vector2(905, 258)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree7" type="Sprite2D" parent="Objects"]
+position = Vector2(1190, 266)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree8" type="Sprite2D" parent="Objects"]
+position = Vector2(2467, 259)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock2" type="Sprite2D" parent="Objects"]
+position = Vector2(2500, 271)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree9" type="Sprite2D" parent="Objects"]
+position = Vector2(2927, 271)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree10" type="Sprite2D" parent="Objects"]
+position = Vector2(3009, 260)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree11" type="Sprite2D" parent="Objects"]
+position = Vector2(3046, 262)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree12" type="Sprite2D" parent="Objects"]
+position = Vector2(3590, 270)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree13" type="Sprite2D" parent="Objects"]
+position = Vector2(3753, 268)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree14" type="Sprite2D" parent="Objects"]
+position = Vector2(589, 294)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock3" type="Sprite2D" parent="Objects"]
+position = Vector2(744, 289)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree15" type="Sprite2D" parent="Objects"]
+position = Vector2(838, 301)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree16" type="Sprite2D" parent="Objects"]
+position = Vector2(966, 298)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree17" type="Sprite2D" parent="Objects"]
+position = Vector2(1063, 303)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree18" type="Sprite2D" parent="Objects"]
+position = Vector2(1188, 297)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree19" type="Sprite2D" parent="Objects"]
+position = Vector2(1256, 297)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree20" type="Sprite2D" parent="Objects"]
+position = Vector2(1380, 298)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree21" type="Sprite2D" parent="Objects"]
+position = Vector2(1455, 297)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree22" type="Sprite2D" parent="Objects"]
+position = Vector2(2381, 289)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree23" type="Sprite2D" parent="Objects"]
+position = Vector2(2445, 298)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree24" type="Sprite2D" parent="Objects"]
+position = Vector2(2593, 297)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock4" type="Sprite2D" parent="Objects"]
+position = Vector2(2638, 292)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree25" type="Sprite2D" parent="Objects"]
+position = Vector2(2671, 302)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree26" type="Sprite2D" parent="Objects"]
+position = Vector2(2730, 295)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree27" type="Sprite2D" parent="Objects"]
+position = Vector2(2796, 298)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock5" type="Sprite2D" parent="Objects"]
+position = Vector2(2817, 302)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree28" type="Sprite2D" parent="Objects"]
+position = Vector2(2892, 292)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree29" type="Sprite2D" parent="Objects"]
+position = Vector2(3016, 290)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree30" type="Sprite2D" parent="Objects"]
+position = Vector2(3148, 302)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree31" type="Sprite2D" parent="Objects"]
+position = Vector2(3278, 301)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock6" type="Sprite2D" parent="Objects"]
+position = Vector2(3304, 293)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree32" type="Sprite2D" parent="Objects"]
+position = Vector2(3568, 291)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree33" type="Sprite2D" parent="Objects"]
+position = Vector2(3661, 303)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree34" type="Sprite2D" parent="Objects"]
+position = Vector2(3786, 291)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree35" type="Sprite2D" parent="Objects"]
+position = Vector2(496, 325)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree36" type="Sprite2D" parent="Objects"]
+position = Vector2(674, 325)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree37" type="Sprite2D" parent="Objects"]
+position = Vector2(708, 333)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree38" type="Sprite2D" parent="Objects"]
+position = Vector2(740, 331)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock7" type="Sprite2D" parent="Objects"]
+position = Vector2(783, 330)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree39" type="Sprite2D" parent="Objects"]
+position = Vector2(806, 324)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree40" type="Sprite2D" parent="Objects"]
+position = Vector2(835, 334)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock8" type="Sprite2D" parent="Objects"]
+position = Vector2(937, 325)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree41" type="Sprite2D" parent="Objects"]
+position = Vector2(961, 331)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree42" type="Sprite2D" parent="Objects"]
+position = Vector2(1005, 329)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock9" type="Sprite2D" parent="Objects"]
+position = Vector2(1027, 322)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree43" type="Sprite2D" parent="Objects"]
+position = Vector2(1065, 325)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree44" type="Sprite2D" parent="Objects"]
+position = Vector2(1129, 323)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree45" type="Sprite2D" parent="Objects"]
+position = Vector2(1261, 333)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree46" type="Sprite2D" parent="Objects"]
+position = Vector2(1288, 320)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree47" type="Sprite2D" parent="Objects"]
+position = Vector2(1312, 324)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree48" type="Sprite2D" parent="Objects"]
+position = Vector2(1414, 335)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree49" type="Sprite2D" parent="Objects"]
+position = Vector2(1451, 327)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree50" type="Sprite2D" parent="Objects"]
+position = Vector2(1518, 330)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree51" type="Sprite2D" parent="Objects"]
+position = Vector2(1646, 330)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree52" type="Sprite2D" parent="Objects"]
+position = Vector2(2544, 321)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock10" type="Sprite2D" parent="Objects"]
+position = Vector2(2572, 328)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree53" type="Sprite2D" parent="Objects"]
+position = Vector2(2606, 327)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock11" type="Sprite2D" parent="Objects"]
+position = Vector2(2664, 330)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree54" type="Sprite2D" parent="Objects"]
+position = Vector2(2723, 320)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock12" type="Sprite2D" parent="Objects"]
+position = Vector2(2755, 334)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree55" type="Sprite2D" parent="Objects"]
+position = Vector2(2796, 329)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree56" type="Sprite2D" parent="Objects"]
+position = Vector2(2821, 329)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock13" type="Sprite2D" parent="Objects"]
+position = Vector2(2856, 322)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree57" type="Sprite2D" parent="Objects"]
+position = Vector2(2881, 329)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock14" type="Sprite2D" parent="Objects"]
+position = Vector2(3022, 322)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree58" type="Sprite2D" parent="Objects"]
+position = Vector2(3044, 330)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree59" type="Sprite2D" parent="Objects"]
+position = Vector2(3075, 331)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree60" type="Sprite2D" parent="Objects"]
+position = Vector2(3109, 333)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree61" type="Sprite2D" parent="Objects"]
+position = Vector2(3183, 327)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree62" type="Sprite2D" parent="Objects"]
+position = Vector2(3201, 331)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock15" type="Sprite2D" parent="Objects"]
+position = Vector2(3239, 324)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree63" type="Sprite2D" parent="Objects"]
+position = Vector2(3496, 335)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree64" type="Sprite2D" parent="Objects"]
+position = Vector2(3595, 323)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock16" type="Sprite2D" parent="Objects"]
+position = Vector2(3620, 327)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree65" type="Sprite2D" parent="Objects"]
+position = Vector2(3654, 331)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree66" type="Sprite2D" parent="Objects"]
+position = Vector2(3720, 328)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock17" type="Sprite2D" parent="Objects"]
+position = Vector2(3818, 326)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree67" type="Sprite2D" parent="Objects"]
+position = Vector2(132, 359)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree68" type="Sprite2D" parent="Objects"]
+position = Vector2(201, 363)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree69" type="Sprite2D" parent="Objects"]
+position = Vector2(267, 368)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock18" type="Sprite2D" parent="Objects"]
+position = Vector2(398, 362)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree70" type="Sprite2D" parent="Objects"]
+position = Vector2(608, 354)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree71" type="Sprite2D" parent="Objects"]
+position = Vector2(653, 367)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree72" type="Sprite2D" parent="Objects"]
+position = Vector2(705, 359)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree73" type="Sprite2D" parent="Objects"]
+position = Vector2(749, 368)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree74" type="Sprite2D" parent="Objects"]
+position = Vector2(773, 355)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree75" type="Sprite2D" parent="Objects"]
+position = Vector2(833, 368)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree76" type="Sprite2D" parent="Objects"]
+position = Vector2(963, 362)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree77" type="Sprite2D" parent="Objects"]
+position = Vector2(1035, 358)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree78" type="Sprite2D" parent="Objects"]
+position = Vector2(1069, 357)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree79" type="Sprite2D" parent="Objects"]
+position = Vector2(1104, 361)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree80" type="Sprite2D" parent="Objects"]
+position = Vector2(1168, 362)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree81" type="Sprite2D" parent="Objects"]
+position = Vector2(1219, 356)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock19" type="Sprite2D" parent="Objects"]
+position = Vector2(1263, 352)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree82" type="Sprite2D" parent="Objects"]
+position = Vector2(1289, 361)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree83" type="Sprite2D" parent="Objects"]
+position = Vector2(1319, 352)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree84" type="Sprite2D" parent="Objects"]
+position = Vector2(1384, 362)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree85" type="Sprite2D" parent="Objects"]
+position = Vector2(1444, 363)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree86" type="Sprite2D" parent="Objects"]
+position = Vector2(1513, 361)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree87" type="Sprite2D" parent="Objects"]
+position = Vector2(1601, 360)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree88" type="Sprite2D" parent="Objects"]
+position = Vector2(1643, 367)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree89" type="Sprite2D" parent="Objects"]
+position = Vector2(1702, 352)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree90" type="Sprite2D" parent="Objects"]
+position = Vector2(2446, 352)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree91" type="Sprite2D" parent="Objects"]
+position = Vector2(2498, 363)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree92" type="Sprite2D" parent="Objects"]
+position = Vector2(2530, 363)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree93" type="Sprite2D" parent="Objects"]
+position = Vector2(2574, 360)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock20" type="Sprite2D" parent="Objects"]
+position = Vector2(3040, 361)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree94" type="Sprite2D" parent="Objects"]
+position = Vector2(3084, 353)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree95" type="Sprite2D" parent="Objects"]
+position = Vector2(3115, 368)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree96" type="Sprite2D" parent="Objects"]
+position = Vector2(3141, 366)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree97" type="Sprite2D" parent="Objects"]
+position = Vector2(3203, 365)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree98" type="Sprite2D" parent="Objects"]
+position = Vector2(3235, 364)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree99" type="Sprite2D" parent="Objects"]
+position = Vector2(3273, 368)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree100" type="Sprite2D" parent="Objects"]
+position = Vector2(3302, 353)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree101" type="Sprite2D" parent="Objects"]
+position = Vector2(3374, 367)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree102" type="Sprite2D" parent="Objects"]
+position = Vector2(3397, 354)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree103" type="Sprite2D" parent="Objects"]
+position = Vector2(3489, 364)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree104" type="Sprite2D" parent="Objects"]
+position = Vector2(3532, 354)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree105" type="Sprite2D" parent="Objects"]
+position = Vector2(3564, 355)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock21" type="Sprite2D" parent="Objects"]
+position = Vector2(3659, 368)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree106" type="Sprite2D" parent="Objects"]
+position = Vector2(3695, 352)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree107" type="Sprite2D" parent="Objects"]
+position = Vector2(3716, 368)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock22" type="Sprite2D" parent="Objects"]
+position = Vector2(33, 397)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock23" type="Sprite2D" parent="Objects"]
+position = Vector2(136, 397)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree108" type="Sprite2D" parent="Objects"]
+position = Vector2(170, 397)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree109" type="Sprite2D" parent="Objects"]
+position = Vector2(224, 397)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree110" type="Sprite2D" parent="Objects"]
+position = Vector2(302, 399)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree111" type="Sprite2D" parent="Objects"]
+position = Vector2(327, 391)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree112" type="Sprite2D" parent="Objects"]
+position = Vector2(358, 396)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree113" type="Sprite2D" parent="Objects"]
+position = Vector2(420, 394)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree114" type="Sprite2D" parent="Objects"]
+position = Vector2(523, 388)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree115" type="Sprite2D" parent="Objects"]
+position = Vector2(552, 398)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree116" type="Sprite2D" parent="Objects"]
+position = Vector2(586, 387)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree117" type="Sprite2D" parent="Objects"]
+position = Vector2(617, 391)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock24" type="Sprite2D" parent="Objects"]
+position = Vector2(678, 387)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree118" type="Sprite2D" parent="Objects"]
+position = Vector2(719, 385)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree119" type="Sprite2D" parent="Objects"]
+position = Vector2(1485, 399)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree120" type="Sprite2D" parent="Objects"]
+position = Vector2(1504, 397)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree121" type="Sprite2D" parent="Objects"]
+position = Vector2(1540, 389)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree122" type="Sprite2D" parent="Objects"]
+position = Vector2(1580, 400)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree123" type="Sprite2D" parent="Objects"]
+position = Vector2(1710, 396)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree124" type="Sprite2D" parent="Objects"]
+position = Vector2(1888, 391)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree125" type="Sprite2D" parent="Objects"]
+position = Vector2(1992, 399)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree126" type="Sprite2D" parent="Objects"]
+position = Vector2(2032, 386)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree127" type="Sprite2D" parent="Objects"]
+position = Vector2(2053, 397)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree128" type="Sprite2D" parent="Objects"]
+position = Vector2(2095, 397)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree129" type="Sprite2D" parent="Objects"]
+position = Vector2(2113, 393)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree130" type="Sprite2D" parent="Objects"]
+position = Vector2(2160, 393)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree131" type="Sprite2D" parent="Objects"]
+position = Vector2(2208, 384)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree132" type="Sprite2D" parent="Objects"]
+position = Vector2(2273, 389)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree133" type="Sprite2D" parent="Objects"]
+position = Vector2(2309, 399)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree134" type="Sprite2D" parent="Objects"]
+position = Vector2(2342, 395)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock25" type="Sprite2D" parent="Objects"]
+position = Vector2(2379, 399)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree135" type="Sprite2D" parent="Objects"]
+position = Vector2(2409, 391)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree136" type="Sprite2D" parent="Objects"]
+position = Vector2(2432, 392)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree137" type="Sprite2D" parent="Objects"]
+position = Vector2(2500, 397)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree138" type="Sprite2D" parent="Objects"]
+position = Vector2(3183, 390)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree139" type="Sprite2D" parent="Objects"]
+position = Vector2(3215, 388)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree140" type="Sprite2D" parent="Objects"]
+position = Vector2(3300, 388)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree141" type="Sprite2D" parent="Objects"]
+position = Vector2(3341, 393)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree142" type="Sprite2D" parent="Objects"]
+position = Vector2(3361, 387)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree143" type="Sprite2D" parent="Objects"]
+position = Vector2(3395, 392)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree144" type="Sprite2D" parent="Objects"]
+position = Vector2(3493, 391)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree145" type="Sprite2D" parent="Objects"]
+position = Vector2(3522, 387)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree146" type="Sprite2D" parent="Objects"]
+position = Vector2(3556, 390)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree147" type="Sprite2D" parent="Objects"]
+position = Vector2(3599, 384)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree148" type="Sprite2D" parent="Objects"]
+position = Vector2(3630, 399)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree149" type="Sprite2D" parent="Objects"]
+position = Vector2(16, 418)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree150" type="Sprite2D" parent="Objects"]
+position = Vector2(48, 431)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree151" type="Sprite2D" parent="Objects"]
+position = Vector2(96, 422)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock26" type="Sprite2D" parent="Objects"]
+position = Vector2(128, 419)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree152" type="Sprite2D" parent="Objects"]
+position = Vector2(162, 426)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree153" type="Sprite2D" parent="Objects"]
+position = Vector2(194, 431)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree154" type="Sprite2D" parent="Objects"]
+position = Vector2(232, 421)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree155" type="Sprite2D" parent="Objects"]
+position = Vector2(260, 417)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree156" type="Sprite2D" parent="Objects"]
+position = Vector2(300, 425)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree157" type="Sprite2D" parent="Objects"]
+position = Vector2(326, 432)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree158" type="Sprite2D" parent="Objects"]
+position = Vector2(386, 429)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree159" type="Sprite2D" parent="Objects"]
+position = Vector2(428, 420)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree160" type="Sprite2D" parent="Objects"]
+position = Vector2(448, 417)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree161" type="Sprite2D" parent="Objects"]
+position = Vector2(482, 423)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree162" type="Sprite2D" parent="Objects"]
+position = Vector2(526, 420)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree163" type="Sprite2D" parent="Objects"]
+position = Vector2(550, 427)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree164" type="Sprite2D" parent="Objects"]
+position = Vector2(576, 419)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree165" type="Sprite2D" parent="Objects"]
+position = Vector2(614, 422)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree166" type="Sprite2D" parent="Objects"]
+position = Vector2(1642, 429)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree167" type="Sprite2D" parent="Objects"]
+position = Vector2(1674, 418)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree168" type="Sprite2D" parent="Objects"]
+position = Vector2(1737, 420)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree169" type="Sprite2D" parent="Objects"]
+position = Vector2(1835, 418)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree170" type="Sprite2D" parent="Objects"]
+position = Vector2(1936, 432)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree171" type="Sprite2D" parent="Objects"]
+position = Vector2(1996, 430)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree172" type="Sprite2D" parent="Objects"]
+position = Vector2(2049, 420)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock27" type="Sprite2D" parent="Objects"]
+position = Vector2(2176, 421)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock28" type="Sprite2D" parent="Objects"]
+position = Vector2(2209, 423)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree173" type="Sprite2D" parent="Objects"]
+position = Vector2(2273, 421)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree174" type="Sprite2D" parent="Objects"]
+position = Vector2(2305, 423)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree175" type="Sprite2D" parent="Objects"]
+position = Vector2(2410, 427)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock29" type="Sprite2D" parent="Objects"]
+position = Vector2(1806, 455)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree176" type="Sprite2D" parent="Objects"]
+position = Vector2(1838, 458)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree177" type="Sprite2D" parent="Objects"]
+position = Vector2(1865, 464)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree178" type="Sprite2D" parent="Objects"]
+position = Vector2(1895, 450)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree179" type="Sprite2D" parent="Objects"]
+position = Vector2(1960, 449)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree180" type="Sprite2D" parent="Objects"]
+position = Vector2(1998, 463)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree181" type="Sprite2D" parent="Objects"]
+position = Vector2(2020, 461)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree182" type="Sprite2D" parent="Objects"]
+position = Vector2(2052, 448)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree183" type="Sprite2D" parent="Objects"]
+position = Vector2(2112, 451)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree184" type="Sprite2D" parent="Objects"]
+position = Vector2(2148, 452)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree185" type="Sprite2D" parent="Objects"]
+position = Vector2(1742, 489)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree186" type="Sprite2D" parent="Objects"]
+position = Vector2(1804, 488)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree187" type="Sprite2D" parent="Objects"]
+position = Vector2(1832, 484)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree188" type="Sprite2D" parent="Objects"]
+position = Vector2(1864, 491)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree189" type="Sprite2D" parent="Objects"]
+position = Vector2(1892, 481)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree190" type="Sprite2D" parent="Objects"]
+position = Vector2(1924, 490)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree191" type="Sprite2D" parent="Objects"]
+position = Vector2(2666, 583)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree192" type="Sprite2D" parent="Objects"]
+position = Vector2(2735, 589)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree193" type="Sprite2D" parent="Objects"]
+position = Vector2(2797, 592)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree194" type="Sprite2D" parent="Objects"]
+position = Vector2(2818, 585)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree195" type="Sprite2D" parent="Objects"]
+position = Vector2(2855, 581)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree196" type="Sprite2D" parent="Objects"]
+position = Vector2(2926, 587)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock30" type="Sprite2D" parent="Objects"]
+position = Vector2(2946, 580)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree197" type="Sprite2D" parent="Objects"]
+position = Vector2(2980, 579)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock31" type="Sprite2D" parent="Objects"]
+position = Vector2(775, 608)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock32" type="Sprite2D" parent="Objects"]
+position = Vector2(999, 616)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree198" type="Sprite2D" parent="Objects"]
+position = Vector2(1039, 618)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree199" type="Sprite2D" parent="Objects"]
+position = Vector2(1060, 608)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree200" type="Sprite2D" parent="Objects"]
+position = Vector2(1091, 618)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree201" type="Sprite2D" parent="Objects"]
+position = Vector2(1133, 620)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree202" type="Sprite2D" parent="Objects"]
+position = Vector2(1163, 613)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree203" type="Sprite2D" parent="Objects"]
+position = Vector2(1187, 615)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree204" type="Sprite2D" parent="Objects"]
+position = Vector2(1222, 624)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree205" type="Sprite2D" parent="Objects"]
+position = Vector2(1262, 609)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree206" type="Sprite2D" parent="Objects"]
+position = Vector2(1280, 616)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree207" type="Sprite2D" parent="Objects"]
+position = Vector2(1377, 618)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree208" type="Sprite2D" parent="Objects"]
+position = Vector2(1409, 612)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree209" type="Sprite2D" parent="Objects"]
+position = Vector2(2636, 624)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree210" type="Sprite2D" parent="Objects"]
+position = Vector2(2668, 615)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree211" type="Sprite2D" parent="Objects"]
+position = Vector2(2703, 613)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree212" type="Sprite2D" parent="Objects"]
+position = Vector2(2726, 620)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree213" type="Sprite2D" parent="Objects"]
+position = Vector2(2755, 618)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree214" type="Sprite2D" parent="Objects"]
+position = Vector2(2786, 624)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree215" type="Sprite2D" parent="Objects"]
+position = Vector2(2849, 611)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree216" type="Sprite2D" parent="Objects"]
+position = Vector2(2991, 612)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree217" type="Sprite2D" parent="Objects"]
+position = Vector2(3011, 623)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree218" type="Sprite2D" parent="Objects"]
+position = Vector2(3087, 608)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree219" type="Sprite2D" parent="Objects"]
+position = Vector2(682, 647)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree220" type="Sprite2D" parent="Objects"]
+position = Vector2(783, 640)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree221" type="Sprite2D" parent="Objects"]
+position = Vector2(994, 649)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree222" type="Sprite2D" parent="Objects"]
+position = Vector2(1036, 650)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree223" type="Sprite2D" parent="Objects"]
+position = Vector2(1061, 651)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree224" type="Sprite2D" parent="Objects"]
+position = Vector2(1099, 640)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree225" type="Sprite2D" parent="Objects"]
+position = Vector2(1136, 653)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree226" type="Sprite2D" parent="Objects"]
+position = Vector2(1161, 653)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree227" type="Sprite2D" parent="Objects"]
+position = Vector2(1197, 645)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock33" type="Sprite2D" parent="Objects"]
+position = Vector2(1223, 654)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree228" type="Sprite2D" parent="Objects"]
+position = Vector2(1264, 648)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree229" type="Sprite2D" parent="Objects"]
+position = Vector2(1282, 646)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree230" type="Sprite2D" parent="Objects"]
+position = Vector2(1353, 642)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree231" type="Sprite2D" parent="Objects"]
+position = Vector2(1376, 647)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock34" type="Sprite2D" parent="Objects"]
+position = Vector2(1451, 642)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree232" type="Sprite2D" parent="Objects"]
+position = Vector2(1485, 653)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree233" type="Sprite2D" parent="Objects"]
+position = Vector2(1516, 653)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree234" type="Sprite2D" parent="Objects"]
+position = Vector2(2478, 645)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree235" type="Sprite2D" parent="Objects"]
+position = Vector2(2539, 642)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree236" type="Sprite2D" parent="Objects"]
+position = Vector2(2564, 645)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree237" type="Sprite2D" parent="Objects"]
+position = Vector2(2596, 642)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree238" type="Sprite2D" parent="Objects"]
+position = Vector2(2629, 643)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree239" type="Sprite2D" parent="Objects"]
+position = Vector2(2700, 647)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree240" type="Sprite2D" parent="Objects"]
+position = Vector2(2992, 646)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree241" type="Sprite2D" parent="Objects"]
+position = Vector2(3044, 649)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree242" type="Sprite2D" parent="Objects"]
+position = Vector2(3109, 656)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree243" type="Sprite2D" parent="Objects"]
+position = Vector2(3152, 644)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree244" type="Sprite2D" parent="Objects"]
+position = Vector2(3207, 647)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree245" type="Sprite2D" parent="Objects"]
+position = Vector2(3243, 641)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree246" type="Sprite2D" parent="Objects"]
+position = Vector2(3312, 645)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree247" type="Sprite2D" parent="Objects"]
+position = Vector2(3342, 656)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree248" type="Sprite2D" parent="Objects"]
+position = Vector2(3403, 653)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock35" type="Sprite2D" parent="Objects"]
+position = Vector2(3437, 648)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock36" type="Sprite2D" parent="Objects"]
+position = Vector2(3470, 640)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock37" type="Sprite2D" parent="Objects"]
+position = Vector2(3529, 647)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree249" type="Sprite2D" parent="Objects"]
+position = Vector2(15, 681)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree250" type="Sprite2D" parent="Objects"]
+position = Vector2(48, 684)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree251" type="Sprite2D" parent="Objects"]
+position = Vector2(75, 686)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree252" type="Sprite2D" parent="Objects"]
+position = Vector2(104, 676)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree253" type="Sprite2D" parent="Objects"]
+position = Vector2(138, 676)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree254" type="Sprite2D" parent="Objects"]
+position = Vector2(171, 688)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree255" type="Sprite2D" parent="Objects"]
+position = Vector2(259, 683)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree256" type="Sprite2D" parent="Objects"]
+position = Vector2(301, 678)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree257" type="Sprite2D" parent="Objects"]
+position = Vector2(330, 674)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree258" type="Sprite2D" parent="Objects"]
+position = Vector2(360, 688)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree259" type="Sprite2D" parent="Objects"]
+position = Vector2(399, 681)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock38" type="Sprite2D" parent="Objects"]
+position = Vector2(424, 678)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock39" type="Sprite2D" parent="Objects"]
+position = Vector2(458, 684)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree260" type="Sprite2D" parent="Objects"]
+position = Vector2(490, 682)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree261" type="Sprite2D" parent="Objects"]
+position = Vector2(513, 678)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock40" type="Sprite2D" parent="Objects"]
+position = Vector2(551, 683)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree262" type="Sprite2D" parent="Objects"]
+position = Vector2(609, 676)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree263" type="Sprite2D" parent="Objects"]
+position = Vector2(641, 680)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree264" type="Sprite2D" parent="Objects"]
+position = Vector2(681, 674)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree265" type="Sprite2D" parent="Objects"]
+position = Vector2(713, 686)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree266" type="Sprite2D" parent="Objects"]
+position = Vector2(1008, 688)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock41" type="Sprite2D" parent="Objects"]
+position = Vector2(1091, 676)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree267" type="Sprite2D" parent="Objects"]
+position = Vector2(1166, 688)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock42" type="Sprite2D" parent="Objects"]
+position = Vector2(1296, 682)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Rock43" type="Sprite2D" parent="Objects"]
+position = Vector2(1358, 681)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree268" type="Sprite2D" parent="Objects"]
+position = Vector2(1444, 679)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree269" type="Sprite2D" parent="Objects"]
+position = Vector2(1482, 686)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree270" type="Sprite2D" parent="Objects"]
+position = Vector2(1546, 674)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree271" type="Sprite2D" parent="Objects"]
+position = Vector2(1569, 678)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree272" type="Sprite2D" parent="Objects"]
+position = Vector2(2211, 673)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree273" type="Sprite2D" parent="Objects"]
+position = Vector2(2287, 679)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree274" type="Sprite2D" parent="Objects"]
+position = Vector2(2319, 683)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock44" type="Sprite2D" parent="Objects"]
+position = Vector2(2384, 685)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree275" type="Sprite2D" parent="Objects"]
+position = Vector2(2403, 687)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree276" type="Sprite2D" parent="Objects"]
+position = Vector2(2435, 678)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree277" type="Sprite2D" parent="Objects"]
+position = Vector2(2476, 677)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree278" type="Sprite2D" parent="Objects"]
+position = Vector2(2538, 678)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree279" type="Sprite2D" parent="Objects"]
+position = Vector2(2564, 676)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree280" type="Sprite2D" parent="Objects"]
+position = Vector2(2604, 684)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree281" type="Sprite2D" parent="Objects"]
+position = Vector2(3075, 680)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree282" type="Sprite2D" parent="Objects"]
+position = Vector2(3104, 674)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree283" type="Sprite2D" parent="Objects"]
+position = Vector2(3144, 681)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree284" type="Sprite2D" parent="Objects"]
+position = Vector2(3209, 680)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree285" type="Sprite2D" parent="Objects"]
+position = Vector2(3240, 688)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree286" type="Sprite2D" parent="Objects"]
+position = Vector2(3269, 686)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree287" type="Sprite2D" parent="Objects"]
+position = Vector2(3331, 686)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree288" type="Sprite2D" parent="Objects"]
+position = Vector2(3368, 683)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree289" type="Sprite2D" parent="Objects"]
+position = Vector2(3406, 672)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree290" type="Sprite2D" parent="Objects"]
+position = Vector2(3427, 682)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree291" type="Sprite2D" parent="Objects"]
+position = Vector2(0, 709)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree292" type="Sprite2D" parent="Objects"]
+position = Vector2(48, 713)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree293" type="Sprite2D" parent="Objects"]
+position = Vector2(73, 708)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree294" type="Sprite2D" parent="Objects"]
+position = Vector2(203, 705)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree295" type="Sprite2D" parent="Objects"]
+position = Vector2(290, 715)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock45" type="Sprite2D" parent="Objects"]
+position = Vector2(332, 718)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree296" type="Sprite2D" parent="Objects"]
+position = Vector2(395, 713)
+modulate = Color(0.52, 0.58, 0.54, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree297" type="Sprite2D" parent="Objects"]
+position = Vector2(464, 718)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree298" type="Sprite2D" parent="Objects"]
+position = Vector2(514, 709)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree299" type="Sprite2D" parent="Objects"]
+position = Vector2(551, 714)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree300" type="Sprite2D" parent="Objects"]
+position = Vector2(706, 714)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree301" type="Sprite2D" parent="Objects"]
+position = Vector2(832, 708)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree302" type="Sprite2D" parent="Objects"]
+position = Vector2(1007, 715)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree303" type="Sprite2D" parent="Objects"]
+position = Vector2(1064, 709)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree304" type="Sprite2D" parent="Objects"]
+position = Vector2(1103, 710)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree305" type="Sprite2D" parent="Objects"]
+position = Vector2(1155, 715)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree306" type="Sprite2D" parent="Objects"]
+position = Vector2(1292, 716)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree307" type="Sprite2D" parent="Objects"]
+position = Vector2(1323, 709)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree308" type="Sprite2D" parent="Objects"]
+position = Vector2(1581, 712)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree309" type="Sprite2D" parent="Objects"]
+position = Vector2(1601, 717)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree310" type="Sprite2D" parent="Objects"]
+position = Vector2(1644, 706)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree311" type="Sprite2D" parent="Objects"]
+position = Vector2(1677, 719)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock46" type="Sprite2D" parent="Objects"]
+position = Vector2(2016, 708)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree312" type="Sprite2D" parent="Objects"]
+position = Vector2(2086, 704)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree313" type="Sprite2D" parent="Objects"]
+position = Vector2(2181, 710)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree314" type="Sprite2D" parent="Objects"]
+position = Vector2(2210, 710)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree315" type="Sprite2D" parent="Objects"]
+position = Vector2(2288, 714)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree316" type="Sprite2D" parent="Objects"]
+position = Vector2(2304, 718)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree317" type="Sprite2D" parent="Objects"]
+position = Vector2(2434, 720)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree318" type="Sprite2D" parent="Objects"]
+position = Vector2(2470, 705)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree319" type="Sprite2D" parent="Objects"]
+position = Vector2(2504, 720)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock47" type="Sprite2D" parent="Objects"]
+position = Vector2(2536, 709)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree320" type="Sprite2D" parent="Objects"]
+position = Vector2(2628, 710)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree321" type="Sprite2D" parent="Objects"]
+position = Vector2(3051, 707)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree322" type="Sprite2D" parent="Objects"]
+position = Vector2(3144, 712)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree323" type="Sprite2D" parent="Objects"]
+position = Vector2(3211, 718)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree324" type="Sprite2D" parent="Objects"]
+position = Vector2(3242, 707)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree325" type="Sprite2D" parent="Objects"]
+position = Vector2(3371, 715)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree326" type="Sprite2D" parent="Objects"]
+position = Vector2(3457, 714)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree327" type="Sprite2D" parent="Objects"]
+position = Vector2(3555, 706)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock48" type="Sprite2D" parent="Objects"]
+position = Vector2(3630, 716)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree328" type="Sprite2D" parent="Objects"]
+position = Vector2(3660, 719)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree329" type="Sprite2D" parent="Objects"]
+position = Vector2(3717, 715)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree330" type="Sprite2D" parent="Objects"]
+position = Vector2(3784, 714)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree331" type="Sprite2D" parent="Objects"]
+position = Vector2(198, 742)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree332" type="Sprite2D" parent="Objects"]
+position = Vector2(233, 747)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree333" type="Sprite2D" parent="Objects"]
+position = Vector2(289, 752)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree334" type="Sprite2D" parent="Objects"]
+position = Vector2(512, 750)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree335" type="Sprite2D" parent="Objects"]
+position = Vector2(554, 748)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree336" type="Sprite2D" parent="Objects"]
+position = Vector2(615, 751)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock49" type="Sprite2D" parent="Objects"]
+position = Vector2(642, 742)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree337" type="Sprite2D" parent="Objects"]
+position = Vector2(686, 739)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree338" type="Sprite2D" parent="Objects"]
+position = Vector2(1392, 751)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree339" type="Sprite2D" parent="Objects"]
+position = Vector2(1676, 737)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree340" type="Sprite2D" parent="Objects"]
+position = Vector2(1734, 751)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree341" type="Sprite2D" parent="Objects"]
+position = Vector2(1961, 746)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock50" type="Sprite2D" parent="Objects"]
+position = Vector2(1991, 741)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree342" type="Sprite2D" parent="Objects"]
+position = Vector2(2032, 747)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree343" type="Sprite2D" parent="Objects"]
+position = Vector2(2120, 738)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree344" type="Sprite2D" parent="Objects"]
+position = Vector2(2208, 743)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree345" type="Sprite2D" parent="Objects"]
+position = Vector2(2278, 750)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree346" type="Sprite2D" parent="Objects"]
+position = Vector2(2378, 743)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree347" type="Sprite2D" parent="Objects"]
+position = Vector2(2468, 739)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree348" type="Sprite2D" parent="Objects"]
+position = Vector2(2598, 746)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree349" type="Sprite2D" parent="Objects"]
+position = Vector2(3212, 747)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree350" type="Sprite2D" parent="Objects"]
+position = Vector2(3337, 739)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree351" type="Sprite2D" parent="Objects"]
+position = Vector2(3402, 737)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree352" type="Sprite2D" parent="Objects"]
+position = Vector2(3500, 750)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree353" type="Sprite2D" parent="Objects"]
+position = Vector2(3554, 737)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock51" type="Sprite2D" parent="Objects"]
+position = Vector2(3588, 739)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree354" type="Sprite2D" parent="Objects"]
+position = Vector2(3624, 737)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock52" type="Sprite2D" parent="Objects"]
+position = Vector2(3654, 751)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree355" type="Sprite2D" parent="Objects"]
+position = Vector2(3790, 748)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock53" type="Sprite2D" parent="Objects"]
+position = Vector2(3821, 736)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree356" type="Sprite2D" parent="Objects"]
+position = Vector2(74, 780)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree357" type="Sprite2D" parent="Objects"]
+position = Vector2(396, 774)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree358" type="Sprite2D" parent="Objects"]
+position = Vector2(1543, 780)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree359" type="Sprite2D" parent="Objects"]
+position = Vector2(1637, 783)
+modulate = Color(0.55, 0.61, 0.57, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree360" type="Sprite2D" parent="Objects"]
+position = Vector2(1704, 781)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree361" type="Sprite2D" parent="Objects"]
+position = Vector2(1895, 780)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree362" type="Sprite2D" parent="Objects"]
+position = Vector2(1990, 783)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree363" type="Sprite2D" parent="Objects"]
+position = Vector2(2061, 777)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree364" type="Sprite2D" parent="Objects"]
+position = Vector2(2224, 772)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree365" type="Sprite2D" parent="Objects"]
+position = Vector2(2251, 778)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree366" type="Sprite2D" parent="Objects"]
+position = Vector2(2277, 775)
+modulate = Color(0.63, 0.69, 0.65, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree367" type="Sprite2D" parent="Objects"]
+position = Vector2(3660, 775)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree368" type="Sprite2D" parent="Objects"]
+position = Vector2(3808, 782)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree369" type="Sprite2D" parent="Objects"]
+position = Vector2(1581, 801)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock54" type="Sprite2D" parent="Objects"]
+position = Vector2(1678, 811)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Tree370" type="Sprite2D" parent="Objects"]
+position = Vector2(1697, 802)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree371" type="Sprite2D" parent="Objects"]
+position = Vector2(1889, 802)
+modulate = Color(0.64, 0.70, 0.66, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree372" type="Sprite2D" parent="Objects"]
+position = Vector2(1935, 804)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree373" type="Sprite2D" parent="Objects"]
+position = Vector2(3553, 815)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree374" type="Sprite2D" parent="Objects"]
+position = Vector2(1666, 837)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree375" type="Sprite2D" parent="Objects"]
+position = Vector2(1965, 838)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree376" type="Sprite2D" parent="Objects"]
+position = Vector2(2027, 834)
+modulate = Color(0.62, 0.68, 0.64, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree377" type="Sprite2D" parent="Objects"]
+position = Vector2(2063, 842)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree378" type="Sprite2D" parent="Objects"]
+position = Vector2(1600, 878)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree379" type="Sprite2D" parent="Objects"]
+position = Vector2(1670, 873)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree380" type="Sprite2D" parent="Objects"]
+position = Vector2(1957, 880)
+modulate = Color(0.53, 0.59, 0.55, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree381" type="Sprite2D" parent="Objects"]
+position = Vector2(1986, 869)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree382" type="Sprite2D" parent="Objects"]
+position = Vector2(2024, 867)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree383" type="Sprite2D" parent="Objects"]
+position = Vector2(1648, 898)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree384" type="Sprite2D" parent="Objects"]
+position = Vector2(1668, 907)
+modulate = Color(0.59, 0.65, 0.61, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree385" type="Sprite2D" parent="Objects"]
+position = Vector2(1956, 896)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree386" type="Sprite2D" parent="Objects"]
+position = Vector2(2056, 906)
+modulate = Color(0.57, 0.63, 0.59, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree387" type="Sprite2D" parent="Objects"]
+position = Vector2(1646, 930)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree388" type="Sprite2D" parent="Objects"]
+position = Vector2(1668, 941)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree389" type="Sprite2D" parent="Objects"]
+position = Vector2(2019, 936)
+modulate = Color(0.54, 0.60, 0.56, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree390" type="Sprite2D" parent="Objects"]
+position = Vector2(1671, 962)
+modulate = Color(0.60, 0.66, 0.62, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree391" type="Sprite2D" parent="Objects"]
+position = Vector2(1965, 964)
+modulate = Color(0.56, 0.62, 0.58, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree392" type="Sprite2D" parent="Objects"]
+position = Vector2(1997, 973)
+modulate = Color(0.58, 0.64, 0.60, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Tree393" type="Sprite2D" parent="Objects"]
+position = Vector2(1637, 995)
+modulate = Color(0.61, 0.67, 0.63, 1)
+texture = ExtResource("tex_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="Rock55" type="Sprite2D" parent="Objects"]
+position = Vector2(1678, 1007)
+texture = ExtResource("tex_rocks")
+centered = false
+offset = Vector2(-14, -34)
+region_enabled = true
+region_rect = Rect2(98, 14, 28, 36)
+
+[node name="Hud" parent="." instance=ExtResource("scn_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("scn_touch")]
+
+[node name="MissionHud" parent="." instance=ExtResource("scn_mhud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("scn_pause")]
+
+[node name="MissionResults" type="CanvasLayer" parent="."]
+script = ExtResource("script_results")
+
+[node name="DialogueBox" parent="." instance=ExtResource("scn_dialogue")]

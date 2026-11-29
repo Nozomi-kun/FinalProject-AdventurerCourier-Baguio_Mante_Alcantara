@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Assets/Art/UI/Icons/Tiers/sword_silver.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"silver_sword"
+display_name = "Silver Sword"
+category = 0
+price = 260
+damage = 21.0
+defense = 0.0
+heal = 0.0
+description = "Bright silver that bites into the restless dead."
+icon = ExtResource("2_icon")
+tier = 3

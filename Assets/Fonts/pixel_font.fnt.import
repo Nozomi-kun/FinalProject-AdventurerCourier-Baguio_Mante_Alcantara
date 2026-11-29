@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cys4pyf0p5ypa"
+path="res://.godot/imported/pixel_font.fnt-9684d08bae060a3f951b67a9e4e2a31c.fontdata"
+
+[deps]
+
+source_file="res://Assets/Fonts/pixel_font.fnt"
+dest_files=["res://.godot/imported/pixel_font.fnt-9684d08bae060a3f951b67a9e4e2a31c.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

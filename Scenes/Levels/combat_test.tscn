@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://l4fp0ywyldm" path="res://Scripts/Levels/combat_test.gd" id="1_test"]
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://Scenes/Actors/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Touch/touch_controls.tscn" id="4_touch"]
+[ext_resource type="FontFile" uid="uid://cys4pyf0p5ypa" path="res://Assets/Fonts/pixel_font.fnt" id="5_font"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/pause_menu.tscn" id="pause_menu_ui"]
+
+[sub_resource type="RectangleShape2D" id="Rect_N"]
+size = Vector2(704, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_S"]
+size = Vector2(704, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_W"]
+size = Vector2(16, 432)
+
+[sub_resource type="RectangleShape2D" id="Rect_E"]
+size = Vector2(16, 432)
+
+[node name="CombatTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Floor" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.36, 0.53, 0.32, 1)
+
+[node name="Boundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallN" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(320, -8)
+shape = SubResource("Rect_N")
+
+[node name="WallS" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(320, 408)
+shape = SubResource("Rect_S")
+
+[node name="WallW" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(-8, 200)
+shape = SubResource("Rect_W")
+
+[node name="WallE" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(648, 200)
+shape = SubResource("Rect_E")
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("2_player")]
+position = Vector2(320, 280)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="S1" type="Marker2D" parent="Spawns"]
+position = Vector2(110, 90)
+
+[node name="S2" type="Marker2D" parent="Spawns"]
+position = Vector2(320, 60)
+
+[node name="S3" type="Marker2D" parent="Spawns"]
+position = Vector2(530, 90)
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("4_touch")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="WaveLabel" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.07, 0.12, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+horizontal_alignment = 1
+text = "WAVE 1"
+
+[node name="HintLabel" type="Label" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -26.0
+offset_right = 120.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 0.8)
+theme_override_colors/font_shadow_color = Color(0.1, 0.07, 0.12, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+horizontal_alignment = 1
+text = "R RESET   ESC MENU"
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu_ui")]

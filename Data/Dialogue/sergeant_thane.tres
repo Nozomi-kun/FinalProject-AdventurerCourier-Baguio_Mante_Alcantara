@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Sgt. Osric Thane"
+lines = {
+"halt": PackedStringArray("Halt! Letter, courier. Show me the seal."),
+"delivered": PackedStringArray("A guild courier, alive and on time. Rare enough these days.", "Red armbands, you say? I've seen that banner before. I'll warn the watch.", "Tell Mira the Silver badge is well earned.")
+}

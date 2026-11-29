@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"bandit_warlord"
+display_name = "Brask Redhand"
+max_health = 200.0
+damage = 18.0
+move_speed = 62.0
+attack_range = 20.0
+windup_time = 0.45
+cooldown = 1.5
+knockback_force = 40.0
+hurt_time = 0.1
+xp_reward = 50
+gold_min = 60
+gold_max = 60
+sheet_root = "res://Assets/Art/Enemies/Orc3"
+sheet_folder_prefix = "orc3"
+sheet_file_prefix = "orc3"

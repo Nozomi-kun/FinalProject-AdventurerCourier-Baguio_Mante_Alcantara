@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/skill_data.gd" id="1_sd"]
+[ext_resource type="Texture2D" path="res://Assets/Art/UI/Touch/icon_shield.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"shield_bash"
+display_name = "Shield Bash"
+kind = "bash"
+description = "A spectral shield appears before you, then slams forward and stuns whatever it hits."
+icon = ExtResource("2_tex")
+price = 0
+cooldown = 8.0
+unlock_level = 1
+damage_multiplier = 0.5
+range_px = 30.0
+stun_time = 1.0

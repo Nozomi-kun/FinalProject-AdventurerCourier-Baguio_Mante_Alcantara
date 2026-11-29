@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/lobby_interactable.gd" id="1_interact"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Structures/walls/fences.png" id="2_fence"]
+
+[sub_resource type="RectangleShape2D" id="Shape_post"]
+size = Vector2(6, 5)
+
+[sub_resource type="CircleShape2D" id="Shape_read"]
+radius = 24.0
+
+[node name="Signpost" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_fence")
+centered = false
+offset = Vector2(-8, -14)
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="Board" type="Label" parent="."]
+offset_left = -28.0
+offset_top = -26.0
+offset_right = 28.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Millbrook >"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("Shape_post")
+
+[node name="Interactable" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_interact")
+prompt_text = "Read"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -6)
+shape = SubResource("Shape_read")
+
+[node name="Prompt" type="Label" parent="Interactable"]
+offset_left = -32.0
+offset_top = -40.0
+offset_right = 32.0
+offset_bottom = -28.0
+text = "[E] Read"
+horizontal_alignment = 1

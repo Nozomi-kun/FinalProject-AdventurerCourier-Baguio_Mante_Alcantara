@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q03"
+title = "The Stonehaven Dispatch"
+destination = "Stonehaven"
+difficulty = "Hard"
+description = "Carry a sealed warning over Ashen Ridge to the gate of Stonehaven. The red armbands hold the ridge now, and they are not alone."
+briefing = PackedStringArray("Stonehaven is the last town on the northern road, and its warden has not sent word in weeks.", "This letter tells her who is behind the red armbands. Brask Redhand holds Ashen Ridge, and he will not let it pass quietly.", "Pack potions. Every one you can carry.")
+reward_gold = 200
+reward_xp = 100
+repeat_gold = 100
+repeat_xp = 50
+bonuses = PackedStringArray("Bonus: Smugglers' Cache +60 gold", "Bonus: No potions used +40 gold")
+unlock_after = &"q02"
+scene_path = "res://Scenes/Levels/level_3_stonehaven.tscn"

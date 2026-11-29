@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/confirm_dialog.gd" id="1_scr"]
+[ext_resource type="Theme" path="res://Assets/Themes/ingame_ui_theme.tres" id="2_the"]
+
+[node name="ConfirmDialog" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_scr")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_the")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.06, 0.5)
+
+[node name="Window" type="Control" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -66.0
+offset_right = 135.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="Panel" parent="Root/Window"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"WindowFrame"
+
+[node name="Title" type="Label" parent="Root/Window"]
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = -14.0
+offset_bottom = 16.0
+grow_horizontal = 2
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
+text = "CONFIRM"
+
+[node name="Content" type="MarginContainer" parent="Root/Window"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 9
+
+[node name="Rows" type="VBoxContainer" parent="Root/Window/Content"]
+theme_override_constants/separation = 6
+
+[node name="Message" type="Label" parent="Root/Window/Content/Rows"]
+size_flags_vertical = 3
+autowrap_mode = 3
+horizontal_alignment = 1
+text = "Are you sure?"
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Window/Content/Rows"]
+theme_override_constants/separation = 8
+
+[node name="YesButton" type="Button" parent="Root/Window/Content/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 24)
+size_flags_horizontal = 3
+text = "Yes"
+
+[node name="NoButton" type="Button" parent="Root/Window/Content/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 24)
+size_flags_horizontal = 3
+text = "No"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/skill_data.gd" id="1_sd"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Effects/Skills/fireball_bolt.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"fireball"
+display_name = "Fireball"
+kind = "fireball"
+description = "The fire mage's spell: hurl a bolt of fire that bursts on the first enemy it meets."
+icon = ExtResource("2_tex")
+price = 150
+cooldown = 4.0
+unlock_level = 1
+damage_multiplier = 2.0
+range_px = 170.0
+stun_time = 0.0
+projectile_speed = 240.0

@@ -1,0 +1,115 @@
+[gd_resource type="Theme" format=3 uid="uid://wiiah77vh2ne"]
+
+[ext_resource type="FontFile" uid="uid://cys4pyf0p5ypa" path="res://Assets/Fonts/pixel_font.fnt" id="1_font"]
+[ext_resource type="Texture2D" uid="uid://0u8h2atxn8i8" path="res://Assets/Art/UI/MainMenu/Controls/btn_normal.png" id="2_bn"]
+[ext_resource type="Texture2D" uid="uid://dheopgjexp1r" path="res://Assets/Art/UI/MainMenu/Controls/btn_pressed.png" id="3_bp"]
+[ext_resource type="Texture2D" uid="uid://bgp10lb8y1t63" path="res://Assets/Art/UI/MainMenu/Controls/panel_parchment.png" id="4_panel"]
+[ext_resource type="Texture2D" uid="uid://cqd2p5ms86fun" path="res://Assets/Art/UI/MainMenu/Controls/slider_grabber.png" id="5_grab"]
+
+[sub_resource type="StyleBoxTexture" id="sb_disabled"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+texture = ExtResource("2_bn")
+texture_margin_left = 10.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.62, 0.6, 0.64, 0.85)
+
+[sub_resource type="StyleBoxTexture" id="sb_focus"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+texture = ExtResource("2_bn")
+texture_margin_left = 10.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 0.86, 0.45, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="sb_hover"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+texture = ExtResource("2_bn")
+texture_margin_left = 10.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1.1, 1.06, 0.94, 1)
+
+[sub_resource type="StyleBoxTexture" id="sb_pressed"]
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+texture = ExtResource("3_bp")
+texture_margin_left = 10.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="sb_normal"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+texture = ExtResource("2_bn")
+texture_margin_left = 10.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="sb_fill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.91, 0.67, 0.27, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_fill_hi"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 0.82, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_track"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.36, 0.235, 0.18, 1)
+
+[sub_resource type="StyleBoxTexture" id="sb_panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("4_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 12
+Button/colors/font_color = Color(0.29, 0.18, 0.15, 1)
+Button/colors/font_disabled_color = Color(0.47, 0.39, 0.36, 0.85)
+Button/colors/font_focus_color = Color(0.45, 0.22, 0.1, 1)
+Button/colors/font_hover_color = Color(0.45, 0.22, 0.1, 1)
+Button/colors/font_hover_pressed_color = Color(0.45, 0.22, 0.1, 1)
+Button/colors/font_pressed_color = Color(0.45, 0.22, 0.1, 1)
+Button/styles/disabled = SubResource("sb_disabled")
+Button/styles/focus = SubResource("sb_focus")
+Button/styles/hover = SubResource("sb_hover")
+Button/styles/hover_pressed = SubResource("sb_pressed")
+Button/styles/normal = SubResource("sb_normal")
+Button/styles/pressed = SubResource("sb_pressed")
+HSlider/icons/grabber = ExtResource("5_grab")
+HSlider/icons/grabber_disabled = ExtResource("5_grab")
+HSlider/icons/grabber_highlight = ExtResource("5_grab")
+HSlider/styles/grabber_area = SubResource("sb_fill")
+HSlider/styles/grabber_area_highlight = SubResource("sb_fill_hi")
+HSlider/styles/slider = SubResource("sb_track")
+Label/colors/font_color = Color(0.29, 0.18, 0.15, 1)
+PanelContainer/styles/panel = SubResource("sb_panel")

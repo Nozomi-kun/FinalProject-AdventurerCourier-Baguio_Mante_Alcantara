@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Assets/Art/UI/RPGPack/Icons.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="Atlas_icon"]
+atlas = ExtResource("2_sheet")
+region = Rect2(2, 130, 12, 12)
+
+[resource]
+script = ExtResource("1_item")
+id = &"worn_shortsword"
+display_name = "Worn Shortsword"
+category = 0
+price = 0
+damage = 12.0
+defense = 0.0
+heal = 0.0
+description = "Your trusty starter blade. Quick and light."
+icon = SubResource("Atlas_icon")
+tier = 0
