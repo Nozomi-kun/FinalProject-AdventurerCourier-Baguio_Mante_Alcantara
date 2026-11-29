@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/dialogue_box.gd" id="1_scr"]
+[ext_resource type="Theme" path="res://Assets/Themes/ingame_ui_theme.tres" id="2_the"]
+[ext_resource type="FontFile" uid="uid://cjq3337n4s8i2" path="res://Assets/Fonts/Jersey10-Regular.ttf" id="3_dialogue_font"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_scr")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_the")
+
+[node name="Frame" type="Panel" parent="Root"]
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 12.0
+offset_top = -86.0
+offset_right = -12.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_type_variation = &"DialogueFrame"
+
+[node name="Speaker" type="Label" parent="Root/Frame"]
+anchor_right = 1.0
+offset_left = 9.0
+offset_top = 0.0
+offset_right = -90.0
+offset_bottom = 14.0
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 10
+theme_type_variation = &"TitleLabel"
+text = ""
+
+[node name="Hint" type="Label" parent="Root/Frame"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -90.0
+offset_top = 0.0
+offset_right = -9.0
+offset_bottom = 14.0
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 10
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 2
+text = ""
+
+[node name="Margin" type="MarginContainer" parent="Root/Frame"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 17
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="Text" type="Label" parent="Root/Frame/Margin"]
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_dialogue_font")
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+text = ""

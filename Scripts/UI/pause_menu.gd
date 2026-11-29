@@ -1,0 +1,163 @@
+class_name PauseMenu
+extends CanvasLayer
+## Esc (or the HUD gear) pauses the game and opens audio toggles / Resume / Controls / Main Menu /
+## Close / Quit. process_mode is Always so it keeps working while the tree is paused.
+## Drop one instance into any level; it needs nothing else.
+
+signal opened
+signal closed
+
+const MAIN_MENU_SCENE: String = "res://Scenes/UI/main.tscn"
+
+@onready var _root: Control = $Root
+@onready var _menu: Control = $Root/MenuWindow
+@onready var _settings: SettingsWindow = $Root/SettingsWindow
+@onready var _controls: Control = $Root/ControlsWindow
+@onready var _confirm: Control = $Root/ConfirmWindow
+@onready var _resume: Button = $Root/MenuWindow/Content/Buttons/ResumeButton
+@onready var _music_button: TextureButton = $Root/MenuWindow/Content/Buttons/AudioButtons/MusicButton
+@onready var _sound_button: TextureButton = $Root/MenuWindow/Content/Buttons/AudioButtons/SoundButton
+@onready var _controls_button: Button = $Root/MenuWindow/Content/Buttons/ControlsButton
+@onready var _close_button: Button = $Root/MenuWindow/Content/Buttons/CloseButton
+@onready var _main_menu_button: Button = $Root/MenuWindow/Content/Buttons/MainMenuButton
+@onready var _quit_button: Button = $Root/MenuWindow/Content/Buttons/QuitButton
+@onready var _controls_back: Button = $Root/ControlsWindow/Content/Rows/BackButton
+@onready var _controls_close: Button = $Root/ControlsWindow/CloseX
+@onready var _yes: Button = $Root/ConfirmWindow/Content/Rows/Buttons/YesButton
+@onready var _no: Button = $Root/ConfirmWindow/Content/Rows/Buttons/NoButton
+
+var is_open: bool = false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group(&"pause_menu")
+	_root.hide()
+	_add_character_button()
+	GameSettings.ensure_loaded()
+	# Closing a quit button on web/phones: the browser tab or the OS owns that.
+	_quit_button.visible = not (OS.has_feature("web") or OS.has_feature("mobile"))
+	_resume.pressed.connect(close_menu)
+	_music_button.toggled.connect(_on_music_toggled)
+	_sound_button.toggled.connect(_on_sound_toggled)
+	var music_bus: int = AudioServer.get_bus_index("Music")
+	var sfx_bus: int = AudioServer.get_bus_index("SFX")
+	_music_button.set_pressed_no_signal(music_bus >= 0 and not AudioServer.is_bus_mute(music_bus))
+	_sound_button.set_pressed_no_signal(sfx_bus >= 0 and not AudioServer.is_bus_mute(sfx_bus))
+	_update_audio_button(_music_button, "Music", _music_button.button_pressed)
+	_update_audio_button(_sound_button, "Sound", _sound_button.button_pressed)
+	_controls_button.pressed.connect(_show_only.bind(_controls))
+	_close_button.pressed.connect(close_menu)
+	_main_menu_button.pressed.connect(_show_only.bind(_confirm))
+	_quit_button.pressed.connect(func() -> void: get_tree().quit())
+	_controls_back.pressed.connect(_show_only.bind(_menu))
+	_controls_close.pressed.connect(_show_only.bind(_menu))
+	_settings.closed.connect(_show_only.bind(_menu))
+	_no.pressed.connect(_show_only.bind(_menu))
+	_yes.pressed.connect(_leave_to_main_menu)
+
+
+func _on_music_toggled(enabled: bool) -> void:
+	_set_audio_enabled("Music", enabled)
+	_update_audio_button(_music_button, "Music", enabled)
+
+
+func _on_sound_toggled(enabled: bool) -> void:
+	_set_audio_enabled("SFX", enabled)
+	_update_audio_button(_sound_button, "Sound", enabled)
+
+
+func _set_audio_enabled(bus_name: String, enabled: bool) -> void:
+	var bus: int = AudioServer.get_bus_index(bus_name)
+	if bus >= 0:
+		AudioServer.set_bus_mute(bus, not enabled)
+
+
+func _update_audio_button(button: TextureButton, label: String, enabled: bool) -> void:
+	button.modulate = Color.WHITE
+	button.tooltip_text = "%s on - click to mute" % label if enabled else "%s muted - click to enable" % label
+	button.queue_redraw()
+
+
+# The Character screen lives in an autoload; this just adds a Pause > Character shortcut.
+func _add_character_button() -> void:
+	var buttons: Control = _resume.get_parent()
+	var button := Button.new()
+	button.text = "Character"
+	button.custom_minimum_size = Vector2(0, 24)
+	buttons.add_child(button)
+	buttons.move_child(button, _resume.get_index() + 1)
+	_menu.offset_top -= 30.0   # room for the audio row and Character shortcut
+	_menu.offset_bottom += 30.0
+	button.pressed.connect(func() -> void:
+		close_menu()
+		CharacterMenu.open())
+
+
+# Public so the HUD button (via the "pause_menu" group) and other scenes can open it.
+func open_menu() -> void:
+	if is_open or _other_modal_open():
+		return
+	is_open = true
+	get_tree().paused = true
+	_root.show()
+	_show_only(_menu)
+	opened.emit()
+
+
+func close_menu() -> void:
+	if not is_open:
+		return
+	is_open = false
+	get_tree().paused = false
+	_root.hide()
+	closed.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed(&"ui_cancel"):
+		return
+	if is_open:
+		get_viewport().set_input_as_handled()
+		if _menu.visible:
+			close_menu()
+		else:
+			_show_only(_menu)  # Esc inside a sub-screen goes back one step
+	elif not _other_modal_open():
+		get_viewport().set_input_as_handled()
+		open_menu()
+
+
+func _show_only(window: Control) -> void:
+	for candidate: Control in [_menu, _controls, _confirm]:
+		candidate.visible = candidate == window
+	if window == _settings:
+		_menu.hide()
+		_controls.hide()
+		_confirm.hide()
+		_settings.open()
+		return
+	_settings.visible = false
+	var first: Button = null
+	if window == _menu:
+		first = _resume
+	elif window == _controls:
+		first = _controls_back
+	elif window == _confirm:
+		first = _no  # the safe choice is pre-selected
+	if first != null:
+		first.grab_focus()
+
+
+# Shops, the quest board and dialogs handle Esc themselves; the pause menu must not steal it.
+func _other_modal_open() -> bool:
+	for node: Node in get_tree().get_nodes_in_group(&"modal_panel"):
+		if node is CanvasLayer and (node as CanvasLayer).visible:
+			return true
+	return false
+
+
+func _leave_to_main_menu() -> void:
+	get_tree().paused = false
+	is_open = false
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

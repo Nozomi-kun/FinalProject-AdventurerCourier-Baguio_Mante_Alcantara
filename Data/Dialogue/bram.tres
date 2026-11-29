@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Bram Hollis"
+lines = {
+"greeting": PackedStringArray("Steel doesn't sharpen itself. What do you need?"),
+"leaving": PackedStringArray("Come back when your purse is heavier.")
+}

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Actors/enemy.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://Data/Enemies/forest_wolf.tres" id="2_stats"]
+[ext_resource type="Script" path="res://Scripts/Components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://Scripts/Components/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://Scripts/Components/hitbox.gd" id="5_hitbox"]
+
+[sub_resource type="CircleShape2D" id="Shape_body"]
+radius = 3.5
+
+[sub_resource type="CircleShape2D" id="Shape_hurt"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="Shape_hit"]
+radius = 9.0
+
+[node name="ForestWolf" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_enemy")
+stats = ExtResource("2_stats")
+
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("Shape_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Shape_hurt")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("Shape_hit")

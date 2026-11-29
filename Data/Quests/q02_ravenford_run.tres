@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q02"
+title = "The Ravenford Run"
+destination = "Ravenford"
+difficulty = "Normal"
+description = "A longer, darker road through Hollow Pass to Ravenford. Bandits and restless skeletons are on the way."
+briefing = PackedStringArray("Ravenford's sergeant needs this by nightfall.", "Watch the Old Barrow, and mind the bandits. They seem to know our routes.", "Bronze gear from Bram's shop would not hurt, and neither would a spare potion.")
+reward_gold = 150
+reward_xp = 70
+repeat_gold = 75
+repeat_xp = 35
+bonuses = PackedStringArray("Bonus: Caches +14 gems", "Bonus: No potions used +25 gold")
+unlock_after = &"q01"
+scene_path = "res://Scenes/Levels/level_2_ravenford.tscn"
+enemy_health_mult = 1.1
+enemy_damage_mult = 1.15
+enemy_speed_mult = 1.0
+recommended_weapon_tier = 1
+recommended_armor_tier = 1
+recommended_potions = 1

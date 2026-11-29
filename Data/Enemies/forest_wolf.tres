@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"forest_wolf"
+display_name = "Forest Wolf"
+max_health = 25.0
+damage = 10.0
+move_speed = 100.0
+attack_range = 16.0
+windup_time = 0.3
+cooldown = 1.5
+knockback_force = 100.0
+hurt_time = 0.2
+xp_reward = 10
+gold_min = 0
+gold_max = 0
+strike_first_frame = 1
+strike_last_frame = 2
+strip_sheet_dir = "res://Assets/Art/Enemies/Wolf/Grey"
+strip_file_prefix = "wolf"

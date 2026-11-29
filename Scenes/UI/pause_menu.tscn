@@ -1,0 +1,421 @@
+[gd_scene format=3 uid="uid://k61j55iyof7x"]
+
+[ext_resource type="Script" uid="uid://eh1b1efekt15" path="res://Scripts/UI/pause_menu.gd" id="1_scr"]
+[ext_resource type="Script" uid="uid://nvnwnt1mgiw6" path="res://Scripts/UI/settings_window.gd" id="2_scr"]
+[ext_resource type="Theme" uid="uid://mcenf3uqcu6x" path="res://Assets/Themes/ingame_ui_theme.tres" id="3_the"]
+[ext_resource type="Script" path="res://Scripts/UI/audio_toggle_icon.gd" id="4_audio_icon"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=340679901]
+process_mode = 3
+layer = 20
+script = ExtResource("1_scr")
+
+[node name="Root" type="Control" parent="." unique_id=1864332919]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_the")
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=28319716]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.06, 0.62)
+
+[node name="MenuWindow" type="Control" parent="Root" unique_id=1062525983]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -91.0
+offset_right = 78.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="Panel" parent="Root/MenuWindow" unique_id=2093421069]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"WindowFrame"
+
+[node name="Title" type="Label" parent="Root/MenuWindow" unique_id=1568274673]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = -14.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_type_variation = &"TitleLabel"
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Content" type="MarginContainer" parent="Root/MenuWindow" unique_id=2062235462]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 9
+
+[node name="Buttons" type="VBoxContainer" parent="Root/MenuWindow/Content" unique_id=1607282010]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AudioButtons" type="HBoxContainer" parent="Root/MenuWindow/Content/Buttons"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="MusicButton" type="TextureButton" parent="Root/MenuWindow/Content/Buttons/AudioButtons"]
+visible = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Music on"
+toggle_mode = true
+script = ExtResource("4_audio_icon")
+audio_kind = 0
+
+[node name="SoundButton" type="TextureButton" parent="Root/MenuWindow/Content/Buttons/AudioButtons"]
+visible = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Sound on"
+toggle_mode = true
+script = ExtResource("4_audio_icon")
+audio_kind = 1
+
+[node name="ResumeButton" type="Button" parent="Root/MenuWindow/Content/Buttons" unique_id=1015972207]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Resume"
+
+[node name="ControlsButton" type="Button" parent="Root/MenuWindow/Content/Buttons" unique_id=217929140]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Controls"
+
+[node name="CloseButton" type="Button" parent="Root/MenuWindow/Content/Buttons"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Close"
+
+[node name="MainMenuButton" type="Button" parent="Root/MenuWindow/Content/Buttons" unique_id=428106843]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="Root/MenuWindow/Content/Buttons" unique_id=2050970335]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Quit Game"
+
+[node name="SettingsWindow" type="Control" parent="Root" unique_id=1296973070]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -109.0
+offset_right = 135.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_scr")
+
+[node name="Frame" type="Panel" parent="Root/SettingsWindow" unique_id=986726730]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"WindowFrame"
+
+[node name="Title" type="Label" parent="Root/SettingsWindow" unique_id=1852699601]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = -14.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_type_variation = &"TitleLabel"
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseX" type="Button" parent="Root/SettingsWindow" unique_id=1385102902]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 2.0
+offset_right = 268.0
+offset_bottom = 16.0
+mouse_default_cursor_shape = 2
+text = "Close"
+
+[node name="Content" type="MarginContainer" parent="Root/SettingsWindow" unique_id=2043217021]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 9
+
+[node name="Rows" type="VBoxContainer" parent="Root/SettingsWindow/Content" unique_id=349877290]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MasterRow" type="HBoxContainer" parent="Root/SettingsWindow/Content/Rows" unique_id=863894912]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MasterLabel" type="Label" parent="Root/SettingsWindow/Content/Rows/MasterRow" unique_id=1604650460]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="Root/SettingsWindow/Content/Rows/MasterRow" unique_id=351706372]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="MasterValue" type="Label" parent="Root/SettingsWindow/Content/Rows/MasterRow" unique_id=1031225051]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "80"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="Root/SettingsWindow/Content/Rows" unique_id=1726726236]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MusicLabel" type="Label" parent="Root/SettingsWindow/Content/Rows/MusicRow" unique_id=2029993732]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Root/SettingsWindow/Content/Rows/MusicRow" unique_id=424330988]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="MusicValue" type="Label" parent="Root/SettingsWindow/Content/Rows/MusicRow" unique_id=1812424720]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "80"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="Root/SettingsWindow/Content/Rows" unique_id=884406172]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SfxLabel" type="Label" parent="Root/SettingsWindow/Content/Rows/SfxRow" unique_id=1495843018]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Sound"
+
+[node name="SfxSlider" type="HSlider" parent="Root/SettingsWindow/Content/Rows/SfxRow" unique_id=1507525716]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="Root/SettingsWindow/Content/Rows/SfxRow" unique_id=1616129130]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "80"
+horizontal_alignment = 2
+
+[node name="FullscreenCheck" type="CheckBox" parent="Root/SettingsWindow/Content/Rows" unique_id=569052365]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="ShakeCheck" type="CheckBox" parent="Root/SettingsWindow/Content/Rows" unique_id=901532061]
+layout_mode = 2
+text = "Screen Shake"
+
+[node name="NumbersCheck" type="CheckBox" parent="Root/SettingsWindow/Content/Rows" unique_id=916986116]
+layout_mode = 2
+text = "Hit Numbers"
+
+[node name="BackButton" type="Button" parent="Root/SettingsWindow/Content/Rows" unique_id=1257875405]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Back"
+
+[node name="ControlsWindow" type="Control" parent="Root" unique_id=1333528282]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -100.0
+offset_right = 145.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="Panel" parent="Root/ControlsWindow" unique_id=1464674879]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"WindowFrame"
+
+[node name="Title" type="Label" parent="Root/ControlsWindow" unique_id=668667117]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = -14.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_type_variation = &"TitleLabel"
+text = "CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseX" type="Button" parent="Root/ControlsWindow" unique_id=1060452768]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 2.0
+offset_right = 288.0
+offset_bottom = 16.0
+mouse_default_cursor_shape = 2
+text = "Close"
+
+[node name="Content" type="MarginContainer" parent="Root/ControlsWindow" unique_id=96064401]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 9
+
+[node name="Rows" type="VBoxContainer" parent="Root/ControlsWindow/Content" unique_id=174489019]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ControlsText" type="Label" parent="Root/ControlsWindow/Content/Rows" unique_id=1384306569]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Move: W A S D or Arrows
+Attack: J or Left Click
+Flash Step: Space
+Skills: Z and X
+Healing Potion: Q
+Interact / Talk: E
+Pause: Esc"
+
+[node name="BackButton" type="Button" parent="Root/ControlsWindow/Content/Rows" unique_id=1089330744]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Back"
+
+[node name="ConfirmWindow" type="Control" parent="Root" unique_id=644874882]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -75.0
+offset_right = 145.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="Panel" parent="Root/ConfirmWindow" unique_id=318153258]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"WindowFrame"
+
+[node name="Title" type="Label" parent="Root/ConfirmWindow" unique_id=764429325]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = -14.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_type_variation = &"TitleLabel"
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Content" type="MarginContainer" parent="Root/ConfirmWindow" unique_id=557353621]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 9
+
+[node name="Rows" type="VBoxContainer" parent="Root/ConfirmWindow/Content" unique_id=1158729388]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Message" type="Label" parent="Root/ConfirmWindow/Content/Rows" unique_id=540853409]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Return to the main menu? Progress since your last save will be lost."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Root/ConfirmWindow/Content/Rows" unique_id=1290932782]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="YesButton" type="Button" parent="Root/ConfirmWindow/Content/Rows/Buttons" unique_id=782083195]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Leave"
+
+[node name="NoButton" type="Button" parent="Root/ConfirmWindow/Content/Rows/Buttons" unique_id=1316711158]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Stay"

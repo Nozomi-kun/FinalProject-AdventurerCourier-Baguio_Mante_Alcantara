@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Cpl. Edda Marsh"
+lines = {
+"halt": PackedStringArray("Halt! Letter, courier. Show me the seal."),
+"delivered": PackedStringArray("Halt, courier. Is that the Guildmaster's seal?", "Thank goodness you made it. Goblins and wolves have been creeping closer every night.", "We'll double the watch tonight. Tell the guild we owe you.")
+}

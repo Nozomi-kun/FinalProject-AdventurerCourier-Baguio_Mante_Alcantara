@@ -1,0 +1,890 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/training_yard.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Tilesets/Grass_Middle.png" id="2_grass"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Tilesets/Dirt_Middle.png" id="3_dirt"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Structures/walls/fences.png" id="4_fence"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Environment/Tilesets/trees & bushes/Oak_Tree.png" id="5_oak"]
+[ext_resource type="Script" path="res://Scripts/Levels/lobby_exit.gd" id="6_exit"]
+[ext_resource type="Script" path="res://Scripts/Levels/objective_marker.gd" id="7_marker"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/player.tscn" id="8_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/tilda_brandt.tscn" id="9_tilda"]
+[ext_resource type="PackedScene" path="res://Scenes/Actors/straw_dummy.tscn" id="10_dummy"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/delivery_zone.tscn" id="11_zone"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Touch/touch_controls.tscn" id="13_touch"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/training_hud.tscn" id="14_thud"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/dialogue_box.tscn" id="15_dbox"]
+[ext_resource type="Resource" path="res://Data/Dialogue/tilda_training.tres" id="16_dialogue"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/pause_menu.tscn" id="pause_menu_ui"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(16, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_exit"]
+size = Vector2(28, 40)
+
+[sub_resource type="CircleShape2D" id="Shape_ring"]
+radius = 12.0
+
+[sub_resource type="RectangleShape2D" id="Shape_trunk"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_post"]
+size = Vector2(8, 6)
+
+[node name="TrainingYard" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_level")
+dialogue = ExtResource("16_dialogue")
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Grass" type="Sprite2D" parent="Ground"]
+texture_repeat = 2
+texture = ExtResource("2_grass")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 480, 320)
+
+[node name="DirtRoad" type="Sprite2D" parent="Ground"]
+texture_repeat = 2
+position = Vector2(16, 224)
+texture = ExtResource("3_dirt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 448, 48)
+
+[node name="DirtPad" type="Sprite2D" parent="Ground"]
+texture_repeat = 2
+position = Vector2(272, 80)
+texture = ExtResource("3_dirt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 176, 112)
+
+[node name="Fences" type="Node2D" parent="."]
+
+[node name="N0" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S0" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N1" type="Sprite2D" parent="Fences"]
+position = Vector2(16, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S1" type="Sprite2D" parent="Fences"]
+position = Vector2(16, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N2" type="Sprite2D" parent="Fences"]
+position = Vector2(32, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S2" type="Sprite2D" parent="Fences"]
+position = Vector2(32, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N3" type="Sprite2D" parent="Fences"]
+position = Vector2(48, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S3" type="Sprite2D" parent="Fences"]
+position = Vector2(48, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N4" type="Sprite2D" parent="Fences"]
+position = Vector2(64, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S4" type="Sprite2D" parent="Fences"]
+position = Vector2(64, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N5" type="Sprite2D" parent="Fences"]
+position = Vector2(80, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S5" type="Sprite2D" parent="Fences"]
+position = Vector2(80, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N6" type="Sprite2D" parent="Fences"]
+position = Vector2(96, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S6" type="Sprite2D" parent="Fences"]
+position = Vector2(96, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N7" type="Sprite2D" parent="Fences"]
+position = Vector2(112, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S7" type="Sprite2D" parent="Fences"]
+position = Vector2(112, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N8" type="Sprite2D" parent="Fences"]
+position = Vector2(128, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S8" type="Sprite2D" parent="Fences"]
+position = Vector2(128, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N9" type="Sprite2D" parent="Fences"]
+position = Vector2(144, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S9" type="Sprite2D" parent="Fences"]
+position = Vector2(144, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N10" type="Sprite2D" parent="Fences"]
+position = Vector2(160, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S10" type="Sprite2D" parent="Fences"]
+position = Vector2(160, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N11" type="Sprite2D" parent="Fences"]
+position = Vector2(176, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S11" type="Sprite2D" parent="Fences"]
+position = Vector2(176, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N12" type="Sprite2D" parent="Fences"]
+position = Vector2(192, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S12" type="Sprite2D" parent="Fences"]
+position = Vector2(192, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N13" type="Sprite2D" parent="Fences"]
+position = Vector2(208, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S13" type="Sprite2D" parent="Fences"]
+position = Vector2(208, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N14" type="Sprite2D" parent="Fences"]
+position = Vector2(224, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S14" type="Sprite2D" parent="Fences"]
+position = Vector2(224, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N15" type="Sprite2D" parent="Fences"]
+position = Vector2(240, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S15" type="Sprite2D" parent="Fences"]
+position = Vector2(240, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N16" type="Sprite2D" parent="Fences"]
+position = Vector2(256, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S16" type="Sprite2D" parent="Fences"]
+position = Vector2(256, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N17" type="Sprite2D" parent="Fences"]
+position = Vector2(272, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S17" type="Sprite2D" parent="Fences"]
+position = Vector2(272, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N18" type="Sprite2D" parent="Fences"]
+position = Vector2(288, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S18" type="Sprite2D" parent="Fences"]
+position = Vector2(288, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N19" type="Sprite2D" parent="Fences"]
+position = Vector2(304, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S19" type="Sprite2D" parent="Fences"]
+position = Vector2(304, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N20" type="Sprite2D" parent="Fences"]
+position = Vector2(320, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S20" type="Sprite2D" parent="Fences"]
+position = Vector2(320, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N21" type="Sprite2D" parent="Fences"]
+position = Vector2(336, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S21" type="Sprite2D" parent="Fences"]
+position = Vector2(336, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N22" type="Sprite2D" parent="Fences"]
+position = Vector2(352, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S22" type="Sprite2D" parent="Fences"]
+position = Vector2(352, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N23" type="Sprite2D" parent="Fences"]
+position = Vector2(368, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S23" type="Sprite2D" parent="Fences"]
+position = Vector2(368, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N24" type="Sprite2D" parent="Fences"]
+position = Vector2(384, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S24" type="Sprite2D" parent="Fences"]
+position = Vector2(384, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N25" type="Sprite2D" parent="Fences"]
+position = Vector2(400, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S25" type="Sprite2D" parent="Fences"]
+position = Vector2(400, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N26" type="Sprite2D" parent="Fences"]
+position = Vector2(416, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S26" type="Sprite2D" parent="Fences"]
+position = Vector2(416, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N27" type="Sprite2D" parent="Fences"]
+position = Vector2(432, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S27" type="Sprite2D" parent="Fences"]
+position = Vector2(432, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N28" type="Sprite2D" parent="Fences"]
+position = Vector2(448, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S28" type="Sprite2D" parent="Fences"]
+position = Vector2(448, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="N29" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 16)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="S29" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 304)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 48, 16, 16)
+
+[node name="W2" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 32)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E2" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 32)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W3" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 48)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E3" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 48)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W4" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 64)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E4" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 64)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W5" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 80)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E5" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 80)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W6" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 96)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E6" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 96)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W7" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 112)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E7" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 112)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W8" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 128)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E8" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 128)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W9" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 144)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E9" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 144)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W10" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 160)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E10" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 160)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W11" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 176)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E11" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 176)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W12" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 192)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E12" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 192)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W13" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 208)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E13" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 208)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E14" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 224)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E15" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 240)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E16" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 256)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W17" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 272)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E17" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 272)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="W18" type="Sprite2D" parent="Fences"]
+position = Vector2(0, 288)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="E18" type="Sprite2D" parent="Fences"]
+position = Vector2(464, 288)
+texture = ExtResource("4_fence")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="Boundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallN" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(240, 24)
+shape = SubResource("Shape_wall_h")
+
+[node name="WallS" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(240, 312)
+shape = SubResource("Shape_wall_h")
+
+[node name="WallW" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(8, 160)
+shape = SubResource("Shape_wall_v")
+
+[node name="WallE" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(472, 160)
+shape = SubResource("Shape_wall_v")
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="GuildDoorExit" type="Area2D" parent="Exits"]
+position = Vector2(14, 252)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("6_exit")
+target_scene = "res://Scenes/Levels/guild_office.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/GuildDoorExit"]
+shape = SubResource("Shape_exit")
+
+[node name="Sign" type="Label" parent="Exits/GuildDoorExit"]
+offset_left = -14.0
+offset_top = -34.0
+offset_right = 50.0
+offset_bottom = -22.0
+theme_override_font_sizes/font_size = 8
+text = "< Guild Office"
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="MoveMarker" type="Area2D" parent="Markers"]
+position = Vector2(150, 252)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("7_marker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/MoveMarker"]
+shape = SubResource("Shape_ring")
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("8_player")]
+position = Vector2(56, 252)
+
+[node name="TildaBrandt" parent="Objects" instance=ExtResource("9_tilda")]
+position = Vector2(240, 234)
+
+[node name="Dummy1" parent="Objects" groups=["training_dummies"] instance=ExtResource("10_dummy")]
+position = Vector2(320, 128)
+
+[node name="Dummy2" parent="Objects" groups=["training_dummies"] instance=ExtResource("10_dummy")]
+position = Vector2(368, 156)
+
+[node name="Dummy3" parent="Objects" groups=["training_dummies"] instance=ExtResource("10_dummy")]
+position = Vector2(416, 128)
+
+[node name="GatePostN" type="StaticBody2D" parent="Objects"]
+position = Vector2(432, 238)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/GatePostN"]
+texture = ExtResource("4_fence")
+centered = false
+offset = Vector2(-8, -14)
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/GatePostN"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_post")
+
+[node name="GatePostS" type="StaticBody2D" parent="Objects"]
+position = Vector2(432, 270)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/GatePostS"]
+texture = ExtResource("4_fence")
+centered = false
+offset = Vector2(-8, -14)
+region_enabled = true
+region_rect = Rect2(0, 48, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/GatePostS"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_post")
+
+[node name="PracticeGate" parent="Objects" instance=ExtResource("11_zone")]
+position = Vector2(432, 254)
+
+[node name="Tree1" type="StaticBody2D" parent="Objects"]
+position = Vector2(56, 104)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Tree1"]
+texture = ExtResource("5_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Tree1"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_trunk")
+
+[node name="Tree2" type="StaticBody2D" parent="Objects"]
+position = Vector2(132, 72)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Tree2"]
+texture = ExtResource("5_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Tree2"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_trunk")
+
+[node name="Tree3" type="StaticBody2D" parent="Objects"]
+position = Vector2(204, 112)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Tree3"]
+texture = ExtResource("5_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Tree3"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_trunk")
+
+[node name="Tree4" type="StaticBody2D" parent="Objects"]
+position = Vector2(92, 190)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Tree4"]
+texture = ExtResource("5_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Tree4"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_trunk")
+
+[node name="Tree5" type="StaticBody2D" parent="Objects"]
+position = Vector2(456, 210)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Tree5"]
+texture = ExtResource("5_oak")
+centered = false
+offset = Vector2(-32, -71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Tree5"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_trunk")
+
+[node name="Hud" parent="." instance=ExtResource("12_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("13_touch")]
+
+[node name="TrainingHud" parent="." instance=ExtResource("14_thud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu_ui")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("15_dbox")]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Signpost"
+lines = {
+"start": PackedStringArray("Highcliff Keep - up the pilgrim road, east and north.", "Switchbacks, a rope bridge and a haunted chapel. Pilgrims used to carry candles. You carry a letter."),
+"chapel": PackedStringArray("Old Chapel - closed since the barrow seals cracked.", "The dead still keep vigil in the courtyard. Do not linger at the pillars."),
+"bridge": PackedStringArray("Skybridge - one cart wide. Do not look down.", "Ambushers love a narrow crossing. Dodge toward the rails, never off the planks."),
+"shrine": PackedStringArray("Eyrie Shrine - a pilgrim's cache is kept here.", "A trail runs south from the road. Mind the cliff.")
+}

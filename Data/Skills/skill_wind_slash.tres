@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/skill_data.gd" id="1_sd"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Enemies/Orc1/Orc1_attack/orc1_attack_swing.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="Atlas_icon"]
+atlas = ExtResource("2_tex")
+region = Rect2(192, 192, 64, 64)
+
+[resource]
+script = ExtResource("1_sd")
+id = &"wind_slash"
+display_name = "Wind Sword Slash"
+kind = "slash"
+description = "Hurl a crescent of wind that flies forward and cuts through every enemy in its path."
+icon = SubResource("Atlas_icon")
+price = 0
+cooldown = 5.0
+unlock_level = 1
+damage_multiplier = 1.5
+range_px = 140.0
+stun_time = 0.0
+projectile_speed = 260.0

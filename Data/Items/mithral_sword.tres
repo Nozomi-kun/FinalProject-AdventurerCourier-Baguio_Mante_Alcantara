@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Assets/Art/UI/Icons/Tiers/sword_mithral.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"mithral_sword"
+display_name = "Mithral Sword"
+category = 0
+price = 0
+gem_price = 24
+damage = 26.0
+defense = 0.0
+heal = 0.0
+description = "Light, teal-bright mithral. Quick and keen."
+icon = ExtResource("2_icon")
+tier = 4

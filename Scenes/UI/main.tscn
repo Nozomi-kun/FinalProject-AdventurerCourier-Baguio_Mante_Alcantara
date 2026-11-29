@@ -1,0 +1,587 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cp14fg6fpfq21" path="res://Scripts/UI/Menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://Assets/Themes/pixel_menu_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://bto74p8xnvuie" path="res://Scripts/UI/Menu/scrolling_layer.gd" id="3_scroll"]
+[ext_resource type="Script" uid="uid://bs8ibqnrnxdo1" path="res://Scripts/UI/Menu/frame_cycler.gd" id="4_frames"]
+[ext_resource type="Script" uid="uid://b4rk0700ntc07" path="res://Scripts/UI/Menu/region_cycler.gd" id="5_region"]
+[ext_resource type="Script" uid="uid://cxv8diywnky4q" path="res://Scripts/UI/Menu/sway.gd" id="6_sway"]
+[ext_resource type="Script" uid="uid://dhw7ubp1wk62l" path="res://Scripts/UI/Menu/bird_flock.gd" id="7_birds"]
+[ext_resource type="Script" uid="uid://drh6saxg50r88" path="res://Scripts/UI/Menu/options_panel.gd" id="8_options"]
+[ext_resource type="FontFile" uid="uid://cys4pyf0p5ypa" path="res://Assets/Fonts/pixel_font.fnt" id="13_pixel_font"]
+[ext_resource type="Shader" uid="uid://fkus4shuhhc2" path="res://Assets/Shaders/title_shine.gdshader" id="9_shader"]
+[ext_resource type="Texture2D" uid="uid://du4naccvf5gy8" path="res://Assets/Art/Characters/Player/rowan_green/Swordsman_rowan_Idle_without_shadow.png" id="10_rowan"]
+[ext_resource type="Texture2D" uid="uid://c7kbcvh5mabht" path="res://Assets/Art/UI/MainMenu/Background/sky.png" id="t_sky"]
+[ext_resource type="Texture2D" uid="uid://btu1kgulp83r5" path="res://Assets/Art/UI/MainMenu/Background/shafts.png" id="t_shafts"]
+[ext_resource type="Texture2D" uid="uid://cfqxlocc7yoin" path="res://Assets/Art/UI/MainMenu/Background/clouds_far.png" id="t_clouds_far"]
+[ext_resource type="Texture2D" uid="uid://o8gci8ioyeug" path="res://Assets/Art/UI/MainMenu/Background/clouds_mid.png" id="t_clouds_mid"]
+[ext_resource type="Texture2D" uid="uid://dxhfq0b5jgkwj" path="res://Assets/Art/UI/MainMenu/Background/clouds_near.png" id="t_clouds_near"]
+[ext_resource type="Texture2D" uid="uid://d4kgsy6c8yitg" path="res://Assets/Art/UI/MainMenu/Background/mountains_far.png" id="t_mountains_far"]
+[ext_resource type="Texture2D" uid="uid://0ck1x5b7c06s" path="res://Assets/Art/UI/MainMenu/Background/mountains_mid.png" id="t_mountains_mid"]
+[ext_resource type="Texture2D" uid="uid://5iqgfuwmugfa" path="res://Assets/Art/UI/MainMenu/Background/forest.png" id="t_forest"]
+[ext_resource type="Texture2D" uid="uid://cv80sp1ptwwcu" path="res://Assets/Art/UI/MainMenu/Background/hill_castle.png" id="t_hill_castle"]
+[ext_resource type="Texture2D" uid="uid://c3m50jhcu3e3i" path="res://Assets/Art/UI/MainMenu/Background/cliff.png" id="t_cliff"]
+[ext_resource type="Texture2D" uid="uid://bahbstxldhr0o" path="res://Assets/Art/UI/MainMenu/Background/pine_big.png" id="t_pine_big"]
+[ext_resource type="Texture2D" uid="uid://71kfp1tbf13p" path="res://Assets/Art/UI/MainMenu/Background/pine_mid.png" id="t_pine_mid"]
+[ext_resource type="Texture2D" uid="uid://bpp8dxpvd2te4" path="res://Assets/Art/UI/MainMenu/Background/pine_small.png" id="t_pine_small"]
+[ext_resource type="Texture2D" uid="uid://26gk8j26hhbd" path="res://Assets/Art/UI/MainMenu/Background/tuft_a.png" id="t_tuft_a"]
+[ext_resource type="Texture2D" uid="uid://bk0fcn838o7fw" path="res://Assets/Art/UI/MainMenu/Background/tuft_b.png" id="t_tuft_b"]
+[ext_resource type="Texture2D" uid="uid://flm2nduyuafe" path="res://Assets/Art/UI/MainMenu/Parts/bird.png" id="t_bird"]
+[ext_resource type="Texture2D" uid="uid://ceatus41krb2c" path="res://Assets/Art/UI/MainMenu/Parts/flag.png" id="t_flag"]
+[ext_resource type="Texture2D" uid="uid://cda1jhvehcxkc" path="res://Assets/Art/UI/MainMenu/Parts/mote.png" id="t_mote"]
+[ext_resource type="Texture2D" uid="uid://cy4o68buommjv" path="res://Assets/Art/UI/MainMenu/Parts/vignette.png" id="t_vignette"]
+[ext_resource type="Texture2D" uid="uid://bjvmmt5wbayah" path="res://Assets/Art/UI/MainMenu/Parts/title_logo.png" id="t_title_logo"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Mat_title"]
+shader = ExtResource("9_shader")
+
+[sub_resource type="Gradient" id="Grad_motes"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.85, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="SkyFill" type="ColorRect" parent="."]
+mouse_filter = 2
+color = Color(0.306, 0.502, 0.737, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sky" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_sky")
+centered = false
+metadata/depth = 0.0
+
+[node name="Shafts" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_shafts")
+centered = false
+material = SubResource("Mat_add")
+metadata/depth = 0.05
+
+[node name="CloudsFar" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_clouds_far")
+centered = false
+script = ExtResource("3_scroll")
+metadata/depth = 0.1
+speed = 1.2
+
+[node name="MountainsFar" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_mountains_far")
+centered = false
+metadata/depth = 0.15
+
+[node name="CloudsMid" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_clouds_mid")
+centered = false
+script = ExtResource("3_scroll")
+metadata/depth = 0.2
+speed = 2.4
+
+[node name="MountainsMid" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_mountains_mid")
+centered = false
+metadata/depth = 0.25
+
+[node name="Birds" type="Node2D" parent="World"]
+script = ExtResource("7_birds")
+bird_texture = ExtResource("t_bird")
+metadata/depth = 0.2
+
+[node name="CloudsNear" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_clouds_near")
+centered = false
+script = ExtResource("3_scroll")
+metadata/depth = 0.3
+speed = 3.6
+
+[node name="Forest" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_forest")
+centered = false
+metadata/depth = 0.35
+
+[node name="HillCastle" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_hill_castle")
+centered = false
+metadata/depth = 0.5
+
+[node name="Flag1" type="Sprite2D" parent="World/HillCastle"]
+position = Vector2(151, 9)
+texture = ExtResource("t_flag")
+centered = false
+hframes = 3
+script = ExtResource("4_frames")
+
+[node name="Flag2" type="Sprite2D" parent="World/HillCastle"]
+position = Vector2(134, 30)
+texture = ExtResource("t_flag")
+centered = false
+hframes = 3
+script = ExtResource("4_frames")
+
+[node name="Flag3" type="Sprite2D" parent="World/HillCastle"]
+position = Vector2(168, 35)
+texture = ExtResource("t_flag")
+centered = false
+hframes = 3
+script = ExtResource("4_frames")
+
+[node name="Flag4" type="Sprite2D" parent="World/HillCastle"]
+position = Vector2(118, 46)
+texture = ExtResource("t_flag")
+centered = false
+hframes = 3
+script = ExtResource("4_frames")
+
+[node name="Flag5" type="Sprite2D" parent="World/HillCastle"]
+position = Vector2(184, 48)
+texture = ExtResource("t_flag")
+centered = false
+hframes = 3
+script = ExtResource("4_frames")
+
+[node name="Motes" type="CPUParticles2D" parent="World"]
+position = Vector2(140, 90)
+amount = 28
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("t_mote")
+emission_shape = 3
+emission_rect_extents = Vector2(150, 36)
+direction = Vector2(1, -0.35)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color_ramp = SubResource("Grad_motes")
+metadata/depth = 0.6
+
+[node name="Cliff" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("t_cliff")
+centered = false
+metadata/depth = 1.0
+
+[node name="Hero" type="Sprite2D" parent="World/Cliff"]
+position = Vector2(11, 51)
+texture = ExtResource("10_rowan")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 64, 64)
+script = ExtResource("5_region")
+
+[node name="TuftA" type="Sprite2D" parent="World/Cliff"]
+position = Vector2(24, 97)
+texture = ExtResource("t_tuft_a")
+offset = Vector2(-4, -7)
+centered = false
+script = ExtResource("6_sway")
+max_degrees = 2.5
+speed = 0.5
+
+[node name="TuftB" type="Sprite2D" parent="World/Cliff"]
+position = Vector2(62, 97)
+texture = ExtResource("t_tuft_b")
+offset = Vector2(-5, -8)
+centered = false
+script = ExtResource("6_sway")
+max_degrees = 2.5
+speed = 0.42
+
+[node name="PineMid" type="Sprite2D" parent="World"]
+position = Vector2(196, 140)
+texture = ExtResource("t_pine_mid")
+offset = Vector2(-20, -104)
+centered = false
+script = ExtResource("6_sway")
+max_degrees = 0.7
+speed = 0.38
+metadata/depth = 1.3
+
+[node name="PineBig" type="Sprite2D" parent="World"]
+position = Vector2(224, 142)
+texture = ExtResource("t_pine_big")
+offset = Vector2(-25, -132)
+centered = false
+script = ExtResource("6_sway")
+max_degrees = 0.6
+speed = 0.32
+metadata/depth = 1.3
+
+[node name="PineSmall" type="Sprite2D" parent="World"]
+position = Vector2(250, 140)
+texture = ExtResource("t_pine_small")
+offset = Vector2(-16, -78)
+centered = false
+script = ExtResource("6_sway")
+max_degrees = 0.9
+speed = 0.45
+metadata/depth = 1.3
+
+[node name="Vignette" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("t_vignette")
+expand_mode = 1
+stretch_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleSlot" type="Control" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 212.0
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="Title" type="TextureRect" parent="TitleSlot"]
+layout_mode = 0
+offset_right = 196.0
+offset_bottom = 78.0
+mouse_filter = 2
+material = SubResource("Mat_title")
+texture = ExtResource("t_title_logo")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -87.0
+offset_right = -12.0
+offset_bottom = 87.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="ContinueButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(128, 30)
+layout_mode = 2
+text = "CONTINUE"
+
+[node name="NewGameButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(128, 30)
+layout_mode = 2
+text = "NEW GAME"
+
+[node name="HowToPlayButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(128, 30)
+layout_mode = 2
+text = "HOW TO PLAY"
+
+[node name="OptionsButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(128, 30)
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="QuitButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(128, 30)
+layout_mode = 2
+text = "QUIT"
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -26.0
+offset_right = 210.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.07, 0.12, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "V0.1 PROTOTYPE"
+
+[node name="OptionsPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_options")
+
+[node name="Dim" type="ColorRect" parent="OptionsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.08, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="OptionsPanel"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -100.0
+offset_right = 180.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CloseX" type="Button" parent="OptionsPanel"]
+visible = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 158.0
+offset_top = -97.0
+offset_right = 176.0
+offset_bottom = -79.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "X"
+
+[node name="Margin" type="MarginContainer" parent="OptionsPanel/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="OptionsPanel/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="OptionsPanel/Panel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("13_pixel_font")
+theme_override_font_sizes/font_size = 12
+text = "OPTIONS"
+
+[node name="ControlsText" type="Label" parent="OptionsPanel/Panel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_pixel_font")
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+text = "Move: W A S D or Arrows\nAttack: J or Left Click\nFlash Step: Space\nSkills: Z and X\nHealing Potion: Q\nInteract / Talk: E\nPause: Esc\n\nDeliver the letter to the gate\nto finish each mission."
+
+[node name="Sliders" type="VBoxContainer" parent="OptionsPanel/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MasterRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+text = "MASTER"
+
+[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 80.0
+
+[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+horizontal_alignment = 2
+text = "80"
+
+[node name="MusicRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+text = "MUSIC"
+
+[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 80.0
+
+[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+horizontal_alignment = 2
+text = "80"
+
+[node name="SfxRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 80.0
+
+[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+horizontal_alignment = 2
+text = "80"
+
+[node name="Grid" type="GridContainer" parent="OptionsPanel/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="FullscreenButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "FULLSCREEN"
+
+[node name="ShakeButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "SCREEN SHAKE"
+
+[node name="HitNumbersButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "HIT NUMBERS"
+
+[node name="BackButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BACK"
+
+[node name="ConfirmPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ConfirmPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.08, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="ConfirmPanel"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -60.0
+offset_right = 160.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="ConfirmPanel/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="ConfirmPanel/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Message" type="Label" parent="ConfirmPanel/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "START A NEW GAME? YOUR SAVED PROGRESS WILL BE REPLACED."
+
+[node name="Buttons" type="HBoxContainer" parent="ConfirmPanel/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="YesButton" type="Button" parent="ConfirmPanel/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(110, 28)
+layout_mode = 2
+text = "YES"
+
+[node name="NoButton" type="Button" parent="ConfirmPanel/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(110, 28)
+layout_mode = 2
+text = "NO"
+
+[node name="Fade" type="ColorRect" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

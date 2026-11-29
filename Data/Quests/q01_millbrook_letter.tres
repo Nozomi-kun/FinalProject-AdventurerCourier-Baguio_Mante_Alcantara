@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q01"
+title = "The Millbrook Letter"
+destination = "Millbrook"
+difficulty = "Easy"
+description = "Carry the Guildmaster's sealed letter through Greenwood Road to the gate of Millbrook. Goblins and wolves lurk in the trees."
+briefing = PackedStringArray("This letter asks Millbrook's watch to prepare for trouble.", "Keep it dry and keep it sealed.", "Spend your pay at Bram's shop. The next road is longer.")
+reward_gold = 80
+reward_xp = 40
+repeat_gold = 40
+repeat_xp = 20
+bonuses = PackedStringArray("Bonus: Hunter's Caches +10 gems", "Bonus: No potions used +15 gold")
+unlock_after = &""
+scene_path = "res://Scenes/Levels/level_1_millbrook.tscn"
+enemy_health_mult = 1.0
+enemy_damage_mult = 1.0
+enemy_speed_mult = 1.0
+recommended_weapon_tier = 0
+recommended_armor_tier = 0
+recommended_potions = 0

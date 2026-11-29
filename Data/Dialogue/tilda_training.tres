@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Tilda Brandt"
+lines = {
+"too_early": PackedStringArray("Eager, aren't you? Walk to the glowing ring first.", "Use W A S D or the arrow keys."),
+"intro": PackedStringArray("Good, you found your feet. I'm Tilda, the Guild's instructor.", "Couriers don't clear roads. We arrive. But you'll still need a sword.", "Take this practice letter and keep it safe.", "Swing at the three straw dummies with left click or J.", "Then bring the letter to the practice gate."),
+"attack_hint": PackedStringArray("Three dummies. Left click or J to swing.", "Stand close. They don't hit back."),
+"deliver_hint": PackedStringArray("Dummies down. Carry the letter to the gate and press E."),
+"done": PackedStringArray("Clean work, courier. Mira has a real letter waiting for you.")
+}

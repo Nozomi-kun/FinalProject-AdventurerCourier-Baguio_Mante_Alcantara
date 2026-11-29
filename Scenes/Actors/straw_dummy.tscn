@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cnakqr5bl2muv" path="res://Scripts/Actors/straw_dummy.gd" id="1_dummy"]
+[ext_resource type="Script" uid="uid://ctafujd5pyevx" path="res://Scripts/Components/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://jb1irmnxnegc" path="res://Scripts/Components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Texture2D" uid="uid://johremjrqfyp" path="res://Assets/Art/Environment/Props/Static/Farm.png" id="4_farm"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(12, 6)
+
+[sub_resource type="CircleShape2D" id="Shape_hurt"]
+radius = 12.0
+
+[node name="StrawDummy" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_dummy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("4_farm")
+centered = false
+offset = Vector2(-13, -47)
+region_enabled = true
+region_rect = Rect2(244, 33, 26, 47)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("Shape_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -12)
+shape = SubResource("Shape_hurt")
