@@ -20,6 +20,7 @@ scene_path = "res://Scenes/Levels/level_2_ravenford.tscn"
 enemy_health_mult = 1.1
 enemy_damage_mult = 1.15
 enemy_speed_mult = 1.0
+extra_enemies_per_zone = 2
 recommended_weapon_tier = 1
 recommended_armor_tier = 1
 recommended_potions = 1

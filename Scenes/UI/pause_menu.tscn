@@ -75,6 +75,7 @@ theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
+mouse_filter = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Root/MenuWindow/Content" unique_id=1607282010]
 layout_mode = 2
@@ -164,15 +165,6 @@ text = "SETTINGS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CloseX" type="Button" parent="Root/SettingsWindow" unique_id=1385102902]
-layout_mode = 0
-offset_left = 222.0
-offset_top = 2.0
-offset_right = 268.0
-offset_bottom = 16.0
-mouse_default_cursor_shape = 2
-text = "Close"
-
 [node name="Content" type="MarginContainer" parent="Root/SettingsWindow" unique_id=2043217021]
 layout_mode = 0
 anchor_right = 1.0
@@ -183,6 +175,7 @@ theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
+mouse_filter = 2
 
 [node name="Rows" type="VBoxContainer" parent="Root/SettingsWindow/Content" unique_id=349877290]
 layout_mode = 2
@@ -305,15 +298,6 @@ text = "CONTROLS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CloseX" type="Button" parent="Root/ControlsWindow" unique_id=1060452768]
-layout_mode = 0
-offset_left = 238.0
-offset_top = 2.0
-offset_right = 288.0
-offset_bottom = 16.0
-mouse_default_cursor_shape = 2
-text = "Close"
-
 [node name="Content" type="MarginContainer" parent="Root/ControlsWindow" unique_id=96064401]
 layout_mode = 0
 anchor_right = 1.0
@@ -324,6 +308,7 @@ theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
+mouse_filter = 2
 
 [node name="Rows" type="VBoxContainer" parent="Root/ControlsWindow/Content" unique_id=174489019]
 layout_mode = 2
@@ -392,6 +377,7 @@ theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
+mouse_filter = 2
 
 [node name="Rows" type="VBoxContainer" parent="Root/ConfirmWindow/Content" unique_id=1158729388]
 layout_mode = 2
@@ -419,3 +405,21 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Stay"
+
+[node name="CloseX" type="Button" parent="Root/SettingsWindow" unique_id=1385102902]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 2.0
+offset_right = 268.0
+offset_bottom = 16.0
+mouse_default_cursor_shape = 2
+text = "Close"
+
+[node name="CloseX" type="Button" parent="Root/ControlsWindow" unique_id=1060452768]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 2.0
+offset_right = 288.0
+offset_bottom = 16.0
+mouse_default_cursor_shape = 2
+text = "Close"

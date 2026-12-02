@@ -43,6 +43,7 @@ var _next_step_after_dialogue: int = -1
 
 func _ready() -> void:
 	AudioManager.stop_music()  # music is only for the main menu and the guild lobby
+	AudioManager.play_ambience([&"forest"])  # quiet looping bed for this area
 	_setup_player()
 	# Dummies are flat children of the y-sorted Objects node (so they sort against Rowan) and
 	# tagged with the "training_dummies" group in the scene instead of living under one parent.

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/skill_data.gd" id="1_sd"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Effects/Skills/chain_lightning_icon.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"chain_lightning"
+display_name = "Chain Lightning"
+kind = "chain"
+description = "A storm mage's masterwork: lightning strikes the nearest enemy, then leaps from foe to foe. Each jump hits a little softer."
+icon = ExtResource("2_tex")
+price = 800
+cooldown = 7.0
+unlock_level = 3
+damage_multiplier = 2.2
+range_px = 150.0
+stun_time = 0.4
+projectile_speed = 240.0
+chain_count = 3
+chain_range = 90.0

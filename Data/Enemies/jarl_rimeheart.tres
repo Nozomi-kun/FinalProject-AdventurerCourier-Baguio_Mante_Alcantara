@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"jarl_rimeheart"
+display_name = "Jarl Rimeheart"
+max_health = 620.0
+damage = 28.0
+move_speed = 70.0
+attack_range = 22.0
+windup_time = 0.45
+cooldown = 1.15
+knockback_force = 40.0
+strike_first_frame = 4
+strike_last_frame = 6
+hurt_time = 0.1
+xp_reward = 200
+gold_min = 260
+gold_max = 260
+sheet_root = "res://Assets/Art/Enemies/Orc3"
+sheet_folder_prefix = "orc3"
+sheet_file_prefix = "orc3"
+art_layout = &"final_boss"
+health_bar_offset = 60.0

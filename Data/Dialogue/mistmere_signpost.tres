@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Signpost"
+lines = {
+"start": PackedStringArray("Mistmere Bridgehold - east along the causeway, over two bridges.", "Raiders in the reeds, hounds in the fen, a drowned watch at the ford. Pack every potion you own."),
+"bridge": PackedStringArray("Old Bridge - the first of two crossings.", "The planks are narrow. Whatever follows you will follow in single file."),
+"hollow": PackedStringArray("Sunken Hollow - a dry dip south of the road.", "Travellers stash supplies there when the fog comes in."),
+"cairn": PackedStringArray("Drowned Cairn - a waymarker half sunk in the marsh.", "The guild left a cache here. The warband has not found it yet.")
+}

@@ -9,6 +9,7 @@ signal closed
 const THEME: Theme = preload("res://Assets/Themes/ingame_ui_theme.tres")
 const UI_FONT: FontFile = preload("res://Assets/Fonts/Jersey10-Regular.ttf")
 const SHEET_DIR: String = "res://Assets/Art/Characters/Player/rowan_tiers/lvl%d/Swordsman_lvl%d_Idle_without_shadow.png"
+const MIX_SHEET: String = "res://Assets/Art/Characters/Player/rowan_mix/a%d_w%d/Swordsman_a%d_w%d_Idle_without_shadow.png"
 const PREVIEW_FRAMES: int = 12  # idle sheet: 12 frames per row, row 0 = facing down
 const PREVIEW_FPS: float = 8.0
 const SKILL_KEYS: Array[String] = ["Z", "X"]  # skill1 / skill2 input actions
@@ -22,7 +23,7 @@ var _gold: Label
 var _tab_buttons: Array[Button] = []
 var _preview: TextureRect
 var _preview_atlas: AtlasTexture
-var _preview_tier: int = -1
+var _preview_tier: int = -1  # armor * 10 + weapon
 var _identity: Label
 var _list: VBoxContainer
 var _desc: Label
@@ -273,11 +274,16 @@ func _refresh() -> void:
 
 # The preview uses the same tier sheet as the in-game sprite (tier 0 is the Level 1 look).
 func _update_preview() -> void:
-	var tier: int = maxi(GameState.look_tier(), 1)
-	if tier == _preview_tier:
+	_preview.material = RowanSkin.shirt_material()  # bronze shirt when Bronze Armor is worn
+	var look: Vector2i = GameState.look_pair()
+	var key: int = look.x * 10 + look.y
+	if key == _preview_tier:
 		return
-	_preview_tier = tier
-	_preview_atlas.atlas = load(SHEET_DIR % [tier, tier]) as Texture2D
+	_preview_tier = key
+	if look.x == look.y:
+		_preview_atlas.atlas = load(SHEET_DIR % [look.x, look.x]) as Texture2D
+	else:
+		_preview_atlas.atlas = load(MIX_SHEET % [look.x, look.y, look.x, look.y]) as Texture2D
 
 
 func _build_stats() -> void:

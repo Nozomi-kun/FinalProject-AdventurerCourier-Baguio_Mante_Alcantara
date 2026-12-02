@@ -33,3 +33,8 @@ extends Resource
 ## replaces the Orc folder sheets above. Used by the wolves (see EnemyAnimations._build_strips).
 @export_dir var strip_sheet_dir: String = ""
 @export var strip_file_prefix: String = "wolf"
+## Optional hand-built sheet layout for bosses (see EnemyAnimations): &"golem" or &"final_boss".
+## When set it replaces every sheet setting above.
+@export var art_layout: StringName = &""
+## How high above the enemy's origin its health bar floats (tall bosses need more).
+@export var health_bar_offset: float = 22.0

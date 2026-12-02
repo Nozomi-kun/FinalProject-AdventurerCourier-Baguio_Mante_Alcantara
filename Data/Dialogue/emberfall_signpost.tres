@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Signpost"
+lines = {
+"start": PackedStringArray("Emberfall Citadel - up the old pilgrim road, east and north.", "The Redhand warband camps along it now. Carry every potion you can."),
+"chapel": PackedStringArray("Ashen Chapel - burned out and full of restless dead.", "Captains rally in the courtyard. Do not fight beside the pillars."),
+"bridge": PackedStringArray("Burning Bridge - the planks hold, but only just.", "Ambushers wait at both ends. Keep to the middle and keep moving."),
+"shrine": PackedStringArray("Ember Shrine - a warband cache was buried here.", "A trail runs south from the road. Mind the cliff.")
+}

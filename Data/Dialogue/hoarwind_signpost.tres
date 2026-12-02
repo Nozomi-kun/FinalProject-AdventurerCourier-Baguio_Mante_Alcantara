@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Signpost"
+lines = {
+"start": PackedStringArray("Hoarwind Watch - east through the Hoarwind Forest.", "Scouts at the treeline, hounds in the drifts, the Jarl at the end of the road. Pack every potion you own."),
+"hollow": PackedStringArray("Frozen Hollow - a sheltered dip south of the road.", "Travellers leave supplies there when the snow closes in."),
+"cairn": PackedStringArray("Rime Cairn - an old waymarker, now a hiding place.", "Whatever the guild left there, the Jarl's men have not found it yet.")
+}

@@ -9,5 +9,7 @@ lines = {
 "default": PackedStringArray("Ah, the new courier. Mira keeps my ledger, I keep the roof from falling in.", "The roads have been rough since the royal riders left. Every letter you carry matters."),
 "veteran": PackedStringArray("Two letters delivered and still breathing. The guild is proud of you.", "Keep the red armbands in mind. Someone is watching our roads."),
 "master": PackedStringArray("Three roads cleared and a warlord brought low. The Courier Wing has not had a name like yours in years.", "The red armbands are scattered, but I would not hang up that sword just yet."),
+"frostbound": PackedStringArray("Frostgate has opened its gates and Hrolf Icefang is finished. Six roads, Rowan.", "I used to say no courier would clear them all. I am glad I was wrong."),
+"champion": PackedStringArray("Warlord Vane is finished and Emberfall still stands. In thirty years I have never seen five roads cleared by one courier.", "The Courier Wing will carry your name long after we are both gone. Well done, Rowan."),
 "legend": PackedStringArray("Highcliff stands because of you, and Corvin Dusk will sell no more of our routes.", "I have run this guild for thirty years. I have not seen four roads cleared by one courier. Sit down, you have earned it.")
 }

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Bridgewarden Corin Ashby"
+lines = {
+"halt": PackedStringArray("Halt, courier. You came over both bridges alone?", "Hand the charter over at the gate. The fog is thick enough to hide a warband."),
+"delivered": PackedStringArray("The seal is dry. Through the fen, over the bridges, past Bogmire's whole warband.", "Marshlord Bogmire is down and the crossings are ours again.", "Tell Mira the Mistmere badge is yours.")
+}

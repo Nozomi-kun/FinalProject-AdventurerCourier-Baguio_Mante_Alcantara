@@ -95,6 +95,8 @@ func _ambush_group_name(enemy_id: StringName, display_name: String) -> String:
 		&"bandit_captain": return "the Bandit Captain"
 		&"bandit_warlord": return "Brask Redhand"
 		&"corvin_dusk": return "Corvin Dusk"
+		&"warlord_vane": return "Warlord Vane"
+		&"hrolf_icefang": return "Hrolf Icefang"
 	return display_name.to_lower()
 
 

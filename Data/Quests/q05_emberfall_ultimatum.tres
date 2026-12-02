@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q05"
+title = "The Emberfall Ultimatum"
+destination = "Emberfall"
+difficulty = "Nightmare"
+description = "Take the guild's ultimatum up the burning pilgrim road to Emberfall Citadel. The whole Redhand warband holds the switchbacks, the chapel and the bridge, and their leader waits at the gate."
+briefing = PackedStringArray("Corvin Dusk is gone, but the red armbands answer to someone higher: Warlord Vane.", "This letter is the guild's ultimatum to Emberfall. Vane will try to burn it before it arrives.", "Expect captains, hounds and the dead. Bring mithral if you can afford it, and every potion you can carry.")
+reward_gold = 400
+reward_xp = 200
+repeat_gold = 200
+repeat_xp = 100
+bonuses = PackedStringArray("Bonus: Caches +30 gems", "Bonus: No potions used +90 gold")
+unlock_after = &"q04"
+scene_path = "res://Scenes/Levels/level_5_emberfall.tscn"
+enemy_health_mult = 1.3
+enemy_damage_mult = 1.25
+enemy_speed_mult = 1.15
+extra_enemies_per_zone = 5
+recommended_weapon_tier = 3
+recommended_armor_tier = 3
+recommended_potions = 3

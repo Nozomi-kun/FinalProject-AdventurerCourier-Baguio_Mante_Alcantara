@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "High Marshal Oriel Vance"
+lines = {
+"halt": PackedStringArray("Courier! Hold. Is that the guild seal?", "Show it at the gate. The warband is close and the dusk is no friend of ours."),
+"delivered": PackedStringArray("The seal is whole. You carried this through the Redhand's own road?", "Warlord Vane. So the red armbands have lost their head, and the guild has a courier worth a banner.", "Emberfall will hold the pass tonight. Tell Mira the Diamond badge is yours.")
+}

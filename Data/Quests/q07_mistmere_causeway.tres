@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q07"
+title = "The Mistmere Causeway"
+destination = "Mistmere Bridgehold"
+difficulty = "Nightmare"
+description = "Carry the guild's river charter along the Mistmere Causeway to Mistmere Bridgehold. Marshlord Bogmire's warband holds both bridges and every ford between them, and the fog hides what is waiting."
+briefing = PackedStringArray("Frostgate is secure, but the Mistmere crossings have fallen to Marshlord Bogmire's warband.", "This charter gives the Bridgehold command of both bridges. If it arrives, the guild's roads east stay open.", "Raiders in the reeds, hounds in the fen and the drowned dead at the watch. Bring celestial arms if you can, and every potion you can carry.")
+reward_gold = 700
+reward_xp = 330
+repeat_gold = 350
+repeat_xp = 165
+bonuses = PackedStringArray("Bonus: Caches +50 gems", "Bonus: No potions used +160 gold")
+unlock_after = &"q06"
+scene_path = "res://Scenes/Levels/level_7_mistmere.tscn"
+enemy_health_mult = 1.55
+enemy_damage_mult = 1.4
+enemy_speed_mult = 1.27
+extra_enemies_per_zone = 7
+recommended_weapon_tier = 4
+recommended_armor_tier = 4
+recommended_potions = 3

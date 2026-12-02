@@ -44,6 +44,11 @@ const SINGLE_ACTIONS: Dictionary = {
 
 
 static func build(stats: EnemyStats) -> SpriteFrames:
+	if stats.art_layout != &"":
+		var layout_key: String = "layout:%s" % stats.art_layout
+		if not _cache.has(layout_key):
+			_cache[layout_key] = _build_boss(stats.art_layout)
+		return _cache[layout_key]
 	var key: String = stats.single_sheet if stats.single_sheet != "" else (stats.strip_sheet_dir if stats.strip_sheet_dir != "" else stats.sheet_root)
 	if _cache.has(key):
 		return _cache[key]
@@ -121,3 +126,112 @@ static func _build_strips(stats: EnemyStats) -> SpriteFrames:
 				atlas.region = Rect2(col * CELL, row * CELL, CELL, CELL)
 				frames.add_frame(anim_name, atlas)
 	return frames
+
+
+# ---- boss sheets ---------------------------------------------------------------------------
+const BOSS_DIR: String = "res://Assets/Art/Enemies/Bosses"
+# Row order in the sheets (checked against the art: back view, face side, front view).
+# Golem (walk, attack): up, left, down, right.
+const GOLEM_ROWS: Array[String] = ["up", "left", "down", "right"]
+# The final boss's idle and swipe sheets use the standard DIRECTIONS order, but its walk and stomp
+# sheets were drawn in a different one: up, left, right, down. Using DIRECTIONS for those made the
+# boss show its back while walking toward the player (and swapped up/down).
+const BOSS_WALK_ROWS: Array[String] = ["up", "left", "right", "down"]
+
+
+static func _boss_texture(file: String) -> Texture2D:
+	var texture: Texture2D = load("%s/%s" % [BOSS_DIR, file]) as Texture2D
+	if texture == null:
+		push_warning("EnemyAnimations: missing boss sheet %s" % file)
+	return texture
+
+
+# Adds one animation made of `count` cells taken from `row` of `texture`. `pad_top` grows the
+# frame upward so 64x64 cells line up with the golem's taller 64x96 attack cells (feet stay put).
+static func _add_boss_anim(frames: SpriteFrames, anim_name: String, texture: Texture2D, cell: Vector2i,
+		row: int, first: int, count: int, fps: float, loops: bool, pad_top: int = 0) -> void:
+	frames.add_animation(anim_name)
+	frames.set_animation_speed(anim_name, fps)
+	frames.set_animation_loop(anim_name, loops)
+	for i in count:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2((first + i) * cell.x, row * cell.y, cell.x, cell.y)
+		if pad_top > 0:
+			atlas.margin = Rect2(0, pad_top, 0, pad_top)
+		frames.add_frame(anim_name, atlas)
+
+
+static func _build_boss(layout: StringName) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	if layout == &"golem":
+		var walk: Texture2D = _boss_texture("golem-walk.png")
+		var atk: Texture2D = _boss_texture("golem-atk.png")
+		var die: Texture2D = _boss_texture("golem-die.png")
+		for row in GOLEM_ROWS.size():
+			var d: String = GOLEM_ROWS[row]
+			_add_boss_anim(frames, "idle_" + d, walk, Vector2i(64, 64), row, 0, 1, 4.0, true, 32)
+			_add_boss_anim(frames, "run_" + d, walk, Vector2i(64, 64), row, 0, 7, 7.0, true, 32)
+			_add_boss_anim(frames, "attack_" + d, atk, Vector2i(64, 96), row, 0, 7, 10.0, false)
+			_add_boss_anim(frames, "hurt_" + d, walk, Vector2i(64, 64), row, 1, 1, 8.0, false, 32)
+			_add_boss_anim(frames, "death_" + d, die, Vector2i(64, 64), 0, 0, 7, 8.0, false, 32)
+	elif layout == &"final_boss":
+		var idle: Texture2D = _boss_texture("BossEnemy_idle.png")
+		var walk: Texture2D = _boss_texture("BossEnemy_walk.png")
+		var swipe: Texture2D = _boss_texture("BossEnemy_swipe.png")
+		var stomp: Texture2D = _boss_texture("BossEnemy_stomp.png")
+		for row in DIRECTIONS.size():
+			var d: String = DIRECTIONS[row]
+			_add_boss_anim(frames, "idle_" + d, idle, Vector2i(64, 64), row, 0, 7, 6.0, true)
+			_add_boss_anim(frames, "attack_" + d, swipe, Vector2i(64, 64), row, 0, 10, 14.0, false)
+			_add_boss_anim(frames, "hurt_" + d, idle, Vector2i(64, 64), row, 0, 1, 8.0, false)
+			_add_boss_anim(frames, "death_" + d, idle, Vector2i(64, 64), row, 0, 1, 4.0, false)
+		for row in BOSS_WALK_ROWS.size():
+			var d: String = BOSS_WALK_ROWS[row]
+			_add_boss_anim(frames, "run_" + d, walk, Vector2i(64, 64), row, 0, 10, 10.0, true)
+			_add_boss_anim(frames, "stomp_" + d, stomp, Vector2i(64, 64), row, 0, 13, 12.0, false)
+	elif layout == &"skeleton":
+		_build_skeleton(frames)
+	else:
+		push_warning("EnemyAnimations: unknown art layout '%s'" % layout)
+	return frames
+
+
+# The skeleton sheets are a single right-facing strip per action (frames of different widths),
+# so every direction shares the same frames and Enemy flips the sprite for "left". Each frame is
+# padded into one 64x37 cell with the body in the middle and the feet on the bottom, so the
+# skeleton never jumps when the animation changes and flipping keeps it on the same spot.
+const SK_DIR: String = "res://Assets/Art/Enemies/SkeletonSide"
+const SK_CELL: Vector2i = Vector2i(64, 37)
+const SK_BODY_X: int = 21  # where a frame's left edge goes inside the cell (puts the body at the middle)
+# action -> [file, frame width, frame height, frame count, first frame, fps, loops]
+const SK_ACTIONS: Dictionary = {
+	"idle": ["skeleton_idle.png", 24, 32, 11, 0, 8.0, true],
+	"run": ["skeleton_walk.png", 22, 33, 13, 0, 13.0, true],
+	"attack": ["skeleton_attack.png", 43, 37, 18, 0, 16.0, false],
+	"hurt": ["skeleton_hit.png", 30, 32, 5, 0, 16.0, false],
+	"death": ["skeleton_dead.png", 33, 32, 15, 0, 12.0, false],
+}
+
+
+static func _build_skeleton(frames: SpriteFrames) -> void:
+	for action: String in SK_ACTIONS:
+		var spec: Array = SK_ACTIONS[action]
+		var texture: Texture2D = load("%s/%s" % [SK_DIR, spec[0]]) as Texture2D
+		if texture == null:
+			push_warning("EnemyAnimations: missing skeleton sheet %s" % spec[0])
+			continue
+		var w: int = spec[1]
+		var h: int = spec[2]
+		for d: String in DIRECTIONS:
+			var anim_name: String = "%s_%s" % [action, d]
+			frames.add_animation(anim_name)
+			frames.set_animation_speed(anim_name, float(spec[5]))
+			frames.set_animation_loop(anim_name, bool(spec[6]))
+			for i in int(spec[3]):
+				var atlas := AtlasTexture.new()
+				atlas.atlas = texture
+				atlas.region = Rect2((int(spec[4]) + i) * w, 0, w, h)
+				atlas.margin = Rect2(SK_BODY_X, SK_CELL.y - h, SK_CELL.x - w, SK_CELL.y - h)
+				frames.add_frame(anim_name, atlas)

@@ -15,14 +15,14 @@ signal saved
 
 const SAVE_PATH: String = "user://savegame.json"
 const SAVE_VERSION: int = 1
-const MAX_LEVEL: int = 5
+const MAX_LEVEL: int = 10
 const MAX_POTIONS: int = 3
 const STARTING_GOLD: int = 20
 const STARTING_GEMS: int = 0
 const STARTING_POTIONS: int = 1
 const BASE_HEALTH: float = 100.0
 # Total XP needed to reach level 1..5 (GDD, Game Progression).
-const XP_FOR_LEVEL: Array[int] = [0, 50, 120, 220, 350]
+const XP_FOR_LEVEL: Array[int] = [0, 50, 120, 220, 350, 520, 740, 1010, 1340, 1740]
 const HEALTH_PER_LEVEL: float = 10.0
 const DAMAGE_PER_LEVEL: float = 1.0
 
@@ -49,11 +49,16 @@ const QUEST_PATHS: Array[String] = [
 	"res://Data/Quests/q02_ravenford_run.tres",
 	"res://Data/Quests/q03_stonehaven_dispatch.tres",
 	"res://Data/Quests/q04_highcliff_relay.tres",
+	"res://Data/Quests/q05_emberfall_ultimatum.tres",
+	"res://Data/Quests/q06_frostgate_gambit.tres",
+	"res://Data/Quests/q07_mistmere_causeway.tres",
+	"res://Data/Quests/q08_hoarwind_crossing.tres",
 ]
 const SKILL_PATHS: Array[String] = [
 	"res://Data/Skills/skill_wind_slash.tres",
 	"res://Data/Skills/skill_shield_bash.tres",
 	"res://Data/Skills/skill_fireball.tres",
+	"res://Data/Skills/skill_chain_lightning.tres",
 ]
 const SKILL_SLOTS: int = 2  # skill1 (Z) and skill2 (X)
 const DEFAULT_SKILLS: Array[StringName] = [&"wind_slash", &"shield_bash"]  # owned from the start
@@ -381,6 +386,14 @@ func look_tier() -> int:
 	var weapon_tier: int = weapon.tier if weapon != null else 0
 	var armor_tier: int = armor.tier if armor != null else 0
 	return maxi(1, maxi(weapon_tier, armor_tier))
+
+
+# Armor and weapon looks are separate: x = armor tier (the body), y = weapon tier (the sword and
+# slash arc), both 1-6 (starter gear counts as tier 1). RowanSkin mixes the two sprites.
+func look_pair() -> Vector2i:
+	var weapon: ItemData = get_item(weapon_id)
+	var armor: ItemData = get_item(armor_id)
+	return Vector2i(maxi(1, armor.tier if armor != null else 0), maxi(1, weapon.tier if weapon != null else 0))
 
 
 # ---------------------------------------------------------------- gear check (quest board)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"hrolf_icefang"
+display_name = "Hrolf Icefang"
+max_health = 420.0
+damage = 24.0
+move_speed = 68.0
+attack_range = 20.0
+windup_time = 0.45
+cooldown = 1.25
+knockback_force = 40.0
+hurt_time = 0.1
+xp_reward = 130
+gold_min = 160
+gold_max = 160
+sheet_root = "res://Assets/Art/Enemies/Orc3"
+sheet_folder_prefix = "orc3"
+sheet_file_prefix = "orc3"

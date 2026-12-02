@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q08"
+title = "The Hoarwind Crossing"
+destination = "Hoarwind Watch"
+difficulty = "Nightmare"
+description = "Carry the guild's winter writ through the Hoarwind Forest to Hoarwind Watch. Jarl Rimeheart's warband has closed every drift and hollow, and the snow keeps no secrets from its hounds."
+briefing = PackedStringArray("Frostgate is secure, but Jarl Rimeheart has taken the Hoarwind road behind it.", "This writ names the Watch as the guild's winter garrison. If it arrives, the Jarl's warband is cut off from every pass.", "Scouts and hounds at the treeline, the dead at the barrow, and the Jarl himself at the end. Bring celestial gear if you can, and every potion you can carry.")
+reward_gold = 900
+reward_xp = 420
+repeat_gold = 450
+repeat_xp = 210
+bonuses = PackedStringArray("Bonus: Caches +50 gems", "Bonus: No potions used +200 gold")
+unlock_after = &"q07"
+scene_path = "res://Scenes/Levels/level_8_hoarwind.tscn"
+enemy_health_mult = 1.7
+enemy_damage_mult = 1.5
+enemy_speed_mult = 1.3
+extra_enemies_per_zone = 8
+recommended_weapon_tier = 5
+recommended_armor_tier = 4
+recommended_potions = 3

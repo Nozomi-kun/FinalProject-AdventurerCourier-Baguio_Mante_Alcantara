@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"marshlord_bogmire"
+display_name = "Marshlord Bogmire"
+max_health = 520.0
+damage = 26.0
+move_speed = 69.0
+attack_range = 22.0
+windup_time = 0.45
+cooldown = 1.2
+knockback_force = 40.0
+hurt_time = 0.1
+xp_reward = 160
+gold_min = 210
+gold_max = 210
+sheet_root = "res://Assets/Art/Enemies/Orc3"
+sheet_folder_prefix = "orc3"
+sheet_file_prefix = "orc3"

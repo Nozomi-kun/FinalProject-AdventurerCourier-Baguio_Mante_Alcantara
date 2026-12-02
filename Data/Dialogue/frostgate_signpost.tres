@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Signpost"
+lines = {
+"start": PackedStringArray("Frostgate Keep - north-east over the Frostroot Pass.", "Hounds at the foot, a captain in the pack, a frozen watch ahead. Pack every potion you own."),
+"fort": PackedStringArray("Frozen Fort - abandoned, buried to the rafters in snow.", "A trail leads south from the road."),
+"graves": PackedStringArray("Frozen Watch - the garrison that never thawed.", "The dead keep their post. Keep moving.")
+}

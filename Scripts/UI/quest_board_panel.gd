@@ -6,7 +6,8 @@ extends CanvasLayer
 
 signal finished(quest: QuestData)
 
-@onready var _list: VBoxContainer = $Root/Window/Content/Columns/ListColumn/QuestList
+@onready var _list: VBoxContainer = $Root/Window/Content/Columns/ListColumn/QuestScroll/QuestList
+@onready var _scroll: ScrollContainer = $Root/Window/Content/Columns/ListColumn/QuestScroll
 @onready var _title: Label = $Root/Window/Content/Columns/DetailColumn/QuestTitle
 @onready var _info: Label = $Root/Window/Content/Columns/DetailColumn/InfoLabel
 @onready var _desc: Label = $Root/Window/Content/Columns/DetailColumn/DescLabel
@@ -44,6 +45,13 @@ func open_board() -> void:
 	show()
 	AudioManager.play_sfx(&"ui_open")
 	_focus_selected()
+	_scroll_to_selected.call_deferred()
+
+
+func _scroll_to_selected() -> void:
+	_scroll.scroll_vertical = 0
+	if _selected != null and _buttons.has(_selected.id):
+		_scroll.ensure_control_visible(_buttons[_selected.id] as Control)
 
 
 func _unhandled_input(event: InputEvent) -> void:

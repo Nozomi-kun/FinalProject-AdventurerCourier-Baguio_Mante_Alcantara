@@ -122,7 +122,11 @@ func _on_reception() -> void:
 	if not _begin():
 		return
 	var greeting: StringName = &"default"
-	if GameState.times_completed(&"q04") > 0:
+	if GameState.times_completed(&"q06") > 0:
+		greeting = &"frostbound"
+	elif GameState.times_completed(&"q05") > 0:
+		greeting = &"champion"
+	elif GameState.times_completed(&"q04") > 0:
 		greeting = &"legend"
 	elif GameState.times_completed(&"q03") > 0:
 		greeting = &"master"

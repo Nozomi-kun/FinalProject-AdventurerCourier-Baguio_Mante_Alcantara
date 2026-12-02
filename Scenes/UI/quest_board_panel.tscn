@@ -56,18 +56,6 @@ theme_type_variation = &"TitleLabel"
 horizontal_alignment = 1
 text = "QUEST BOARD"
 
-[node name="CloseX" type="Button" parent="Root/Window"]
-offset_left = 447.0
-offset_top = 2.0
-offset_right = 458.0
-offset_bottom = 13.0
-focus_mode = 0
-flat = true
-mouse_default_cursor_shape = 2
-theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
-
 [node name="Content" type="MarginContainer" parent="Root/Window"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -77,19 +65,29 @@ theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
+mouse_filter = 2
 
 [node name="Columns" type="HBoxContainer" parent="Root/Window/Content"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 10
 
 [node name="ListColumn" type="VBoxContainer" parent="Root/Window/Content/Columns"]
-theme_override_constants/separation = 4
 custom_minimum_size = Vector2(124, 0)
+size_flags_vertical = 3
+theme_override_constants/separation = 4
 
 [node name="ListHeader" type="Label" parent="Root/Window/Content/Columns/ListColumn"]
 theme_type_variation = &"HintLabel"
 text = "Deliveries"
 
-[node name="QuestList" type="VBoxContainer" parent="Root/Window/Content/Columns/ListColumn"]
+[node name="QuestScroll" type="ScrollContainer" parent="Root/Window/Content/Columns/ListColumn"]
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="QuestList" type="VBoxContainer" parent="Root/Window/Content/Columns/ListColumn/QuestScroll"]
+size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
 [node name="Divider" type="VSeparator" parent="Root/Window/Content/Columns"]
@@ -97,9 +95,11 @@ theme_override_constants/separation = 4
 [node name="DetailColumn" type="VBoxContainer" parent="Root/Window/Content/Columns"]
 theme_override_constants/separation = 4
 size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="QuestTitle" type="Label" parent="Root/Window/Content/Columns/DetailColumn"]
 theme_type_variation = &"GoldLabel"
+autowrap_mode = 3
 text = ""
 
 [node name="InfoLabel" type="Label" parent="Root/Window/Content/Columns/DetailColumn"]
@@ -142,3 +142,16 @@ text = "Close"
 custom_minimum_size = Vector2(0, 22)
 size_flags_horizontal = 3
 text = "Accept"
+
+[node name="CloseX" type="Button" parent="Root/Window"]
+offset_left = 443.0
+offset_top = 0.0
+offset_right = 459.0
+offset_bottom = 15.0
+focus_mode = 0
+flat = true
+tooltip_text = "Close"
+mouse_default_cursor_shape = 2
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")

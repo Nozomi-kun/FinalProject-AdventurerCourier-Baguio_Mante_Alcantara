@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/dialogue_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+speaker = "Warden Sigrun Vael"
+lines = {
+"halt": PackedStringArray("Halt. Courier? From the guild?", "Show me the seal at the gate. The wind carries more than snow tonight."),
+"delivered": PackedStringArray("The writ is intact. Through the whole Hoarwind, with the Jarl's warband on the road.", "Jarl Rimeheart is down, and the Watch holds its winter garrison. The guild has done us a great service.", "Tell Mira the Hoarwind badge is yours.")
+}

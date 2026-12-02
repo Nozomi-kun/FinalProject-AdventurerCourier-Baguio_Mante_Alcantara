@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"q06"
+title = "The Frostgate Gambit"
+destination = "Frostgate"
+difficulty = "Nightmare"
+description = "Carry the guild's final terms north through the Frostroot Pass to Frostgate Keep. Vane's last champion holds the pass, and the blizzard hides everything else."
+briefing = PackedStringArray("Warlord Vane is gone, but his champion Hrolf Icefang still holds the northern pass.", "This letter carries the guild's final terms. If it reaches Frostgate, the red armbands have nowhere left to run.", "The snow hides everything and the captains hunt in packs. Bring adamantite if you can afford it, and every potion you can carry.")
+reward_gold = 550
+reward_xp = 260
+repeat_gold = 275
+repeat_xp = 130
+bonuses = PackedStringArray("Bonus: Caches +40 gems", "Bonus: No potions used +120 gold")
+unlock_after = &"q05"
+scene_path = "res://Scenes/Levels/level_6_frostgate.tscn"
+enemy_health_mult = 1.45
+enemy_damage_mult = 1.35
+enemy_speed_mult = 1.25
+extra_enemies_per_zone = 6
+recommended_weapon_tier = 4
+recommended_armor_tier = 3
+recommended_potions = 3

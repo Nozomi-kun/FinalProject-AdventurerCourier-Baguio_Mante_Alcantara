@@ -63,18 +63,6 @@ theme_type_variation = &"TitleLabel"
 horizontal_alignment = 1
 text = "EQUIPMENT SHOP"
 
-[node name="CloseX" type="Button" parent="Root/Window"]
-offset_left = 411.0
-offset_top = 2.0
-offset_right = 422.0
-offset_bottom = 13.0
-focus_mode = 0
-flat = true
-mouse_default_cursor_shape = 2
-theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
-
 [node name="Content" type="MarginContainer" parent="Root/Window"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -84,6 +72,7 @@ theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
+mouse_filter = 2
 
 [node name="Rows" type="VBoxContainer" parent="Root/Window/Content"]
 theme_override_constants/separation = 4
@@ -169,3 +158,15 @@ text = "Esc: Close"
 custom_minimum_size = Vector2(0, 22)
 custom_minimum_size = Vector2(80, 22)
 text = "Close"
+
+[node name="CloseX" type="Button" parent="Root/Window"]
+offset_left = 407.0
+offset_top = 0.0
+offset_right = 426.0
+offset_bottom = 16.0
+focus_mode = 0
+flat = true
+mouse_default_cursor_shape = 2
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")

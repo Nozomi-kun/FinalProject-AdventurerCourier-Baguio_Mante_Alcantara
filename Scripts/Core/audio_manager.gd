@@ -4,6 +4,8 @@ extends Node
 ##      lobby have music; every other scene calls stop_music() so the road stays quiet.
 ##   2. SFX: AudioManager.play_sfx(&"sword_swing"). A small player pool on the "SFX" bus, random
 ##      variants, slight pitch jitter and a per-sound spam guard.
+##   3. Ambience: play_ambience([&"wind", &"cave"]) loops quiet background beds for a level (no
+##      music). They share the "SFX" bus, so the sound toggle/slider also controls them.
 ## It lives outside any scene so audio keeps going across scene changes, and it runs while the
 ## tree is paused so menu sounds work inside the pause menu and shops.
 
@@ -33,6 +35,7 @@ const SFX: Dictionary[StringName, Dictionary] = {
 	&"skill_slash":    {"variants": 2, "db": -4.0, "pitch": 0.05},
 	&"skill_bash":     {"variants": 2, "db": -3.0},
 	&"fireball_cast":  {"variants": 2, "db": -5.0},
+	&"lightning_cast":{"variants": 4, "db": -5.0, "pitch": 0.06, "gap": 0.07},
 	&"fireball_hit":   {"variants": 4, "db": -4.0, "gap": 0.08},
 	# combat feedback
 	&"hit_flesh":      {"variants": 4, "db": -5.0, "pitch": 0.08, "gap": 0.05},
@@ -71,6 +74,22 @@ const SFX: Dictionary[StringName, Dictionary] = {
 	&"step_dirt":      {"variants": 8, "db": -15.0, "pitch": 0.1, "gap": 0.1},
 	&"step_stone":     {"variants": 8, "db": -16.0, "pitch": 0.1, "gap": 0.1},
 }
+# ---- ambience -----------------------------------------------------------------------------
+# Looping beds built by tools/build_ambience.py. Value = base volume in dB; kept low so footsteps,
+# combat and dialogue stay on top.
+const AMBIENCE_DIR: String = "res://Assets/Audio/Ambience/"
+const AMBIENCE: Dictionary[StringName, float] = {
+	&"forest": -17.0,
+	&"town": -17.0,
+	&"wind": -16.0,
+	&"wind_deep": -15.0,
+	&"cave": -19.0,
+	&"fire": -19.0,
+	&"river": -20.0,
+	&"night": -19.0,
+}
+const AMBIENCE_VOICES: int = 3
+const AMBIENCE_FADE: float = 2.0
 const DEFAULT_PITCH_SPREAD: float = 0.0
 const DEFAULT_GAP: float = 0.02
 const FALLBACK_SURFACE: StringName = &"dirt"
@@ -85,6 +104,9 @@ var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
 var _streams: Dictionary = {}      # id -> Array[AudioStream], loaded once in _ready
 var _last_played: Dictionary = {}  # id -> msec of the last play, for the spam guard
+
+var _ambience_players: Array[AudioStreamPlayer] = []
+var _ambience_tween: Tween
 
 
 func _ready() -> void:
@@ -104,6 +126,12 @@ func _ready() -> void:
 		voice.bus = &"SFX"
 		add_child(voice)
 		_voices.append(voice)
+	for i: int in AMBIENCE_VOICES:
+		var bed := AudioStreamPlayer.new()
+		bed.bus = &"SFX"
+		bed.volume_db = SILENT_DB
+		add_child(bed)
+		_ambience_players.append(bed)
 	_load_sfx()
 	# Every button in the game clicks without each scene wiring it by hand.
 	get_tree().node_added.connect(_on_node_added)
@@ -115,6 +143,7 @@ func _ready() -> void:
 # ==== music ====================================================================================
 
 func play_track(track: StringName, fade: float = DEFAULT_FADE) -> void:
+	stop_ambience(fade)  # menu and guild have music only; the level's bed must not follow Rowan home
 	# Pause-menu mute is temporary for gameplay. Hubs restore their music when entered,
 	# while the saved music slider can still disable music completely.
 	if track == &"menu" or track == &"guild":
@@ -161,6 +190,54 @@ func stop_music(fade: float = DEFAULT_FADE) -> void:
 	_tween.chain().tween_callback(func() -> void:
 		for player: AudioStreamPlayer in _players:
 			player.stop())
+
+
+# ==== ambience =================================================================================
+
+## Fades in up to AMBIENCE_VOICES looping beds (ids from AMBIENCE) and fades out whatever was
+## playing. Call it from a level's _ready() right after stop_music().
+func play_ambience(layers: Array[StringName], fade: float = AMBIENCE_FADE) -> void:
+	if _ambience_tween != null:
+		_ambience_tween.kill()
+	_ambience_tween = create_tween().set_parallel(true)
+	var index: int = 0
+	for layer: StringName in layers:
+		var path: String = "%s%s.ogg" % [AMBIENCE_DIR, layer]
+		if index >= _ambience_players.size() or not AMBIENCE.has(layer) or not ResourceLoader.exists(path):
+			push_warning("AudioManager: unknown or missing ambience '%s'" % layer)
+			continue
+		var bed: AudioStreamPlayer = _ambience_players[index]
+		index += 1
+		var stream: AudioStream = load(path) as AudioStream
+		if stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = true  # set in code, no import tweaking needed
+		if bed.stream != stream or not bed.playing:
+			bed.stream = stream
+			bed.volume_db = SILENT_DB
+			bed.play()
+		_ambience_tween.tween_property(bed, "volume_db", AMBIENCE[layer], fade)
+	# Beds not claimed by this call fade out.
+	for i: int in range(index, _ambience_players.size()):
+		var unused: AudioStreamPlayer = _ambience_players[i]
+		if unused.playing:
+			_ambience_tween.tween_property(unused, "volume_db", SILENT_DB, fade)
+	_ambience_tween.chain().tween_callback(_stop_silent_beds)
+
+
+func stop_ambience(fade: float = AMBIENCE_FADE) -> void:
+	if _ambience_tween != null:
+		_ambience_tween.kill()
+	_ambience_tween = create_tween().set_parallel(true)
+	for bed: AudioStreamPlayer in _ambience_players:
+		if bed.playing:
+			_ambience_tween.tween_property(bed, "volume_db", SILENT_DB, fade)
+	_ambience_tween.chain().tween_callback(_stop_silent_beds)
+
+
+func _stop_silent_beds() -> void:
+	for bed: AudioStreamPlayer in _ambience_players:
+		if bed.volume_db <= SILENT_DB + 0.5:
+			bed.stop()
 
 
 # ==== sound effects ============================================================================

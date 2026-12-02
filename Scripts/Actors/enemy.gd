@@ -20,6 +20,7 @@ const SOUND_PROFILES: Dictionary[StringName, Dictionary] = {
 	&"forest_wolf": {"aggro": &"wolf_growl", "windup": &"wolf_growl", "impact": &"hit_flesh", "death": &"wolf_growl", "death_pitch": 0.7},
 	# The skeleton's moan plays when it starts rising (see SkeletonWarrior.activate), not here.
 	&"skeleton_warrior": {"windup": &"skeleton_attack", "impact": &"hit_armor", "death": &"skeleton_death"},
+	&"frost_golem": {"windup": &"skeleton_attack", "strike": &"hit_armor", "impact": &"hit_armor", "death": &"skeleton_death", "death_pitch": 0.6},
 }
 const HUMANOID_SOUNDS: Dictionary = {"strike": &"sword_swing", "impact": &"hit_flesh", "death": &"player_hurt", "death_pitch": 0.8}
 
@@ -43,6 +44,7 @@ var _cooldown_left: float = 0.0
 var _attack_dir: Vector2 = Vector2.DOWN
 var _knockback: Vector2 = Vector2.ZERO
 var _health_bar: EnemyHealthBar
+var _side_view: bool = false  # one right-facing strip for every direction; flip_h shows "left"
 # Per-instance difficulty (set by apply_difficulty). EnemyStats is a shared resource, so it must
 # never be edited at runtime: the multipliers live here instead.
 var damage_mult: float = 1.0
@@ -55,6 +57,9 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	_anim.sprite_frames = EnemyAnimations.build(stats)
+	_side_view = stats.art_layout == &"skeleton"
+	if _side_view:
+		_anim.offset = Vector2(0.0, -9.0)  # feet at the body circle; cell is 64x37, feet on the bottom
 	_health.max_health = stats.max_health
 	_health.reset()
 	_hitbox.damage = stats.damage
@@ -66,7 +71,7 @@ func _ready() -> void:
 	_anim.frame_changed.connect(_on_frame_changed)
 
 	_health_bar = EnemyHealthBar.new()
-	_health_bar.position = Vector2(0.0, -22.0)
+	_health_bar.position = Vector2(0.0, -stats.health_bar_offset)
 	add_child(_health_bar)
 
 	add_to_group("enemies")  # the player's auto-aim and the skills look this group up
@@ -279,6 +284,8 @@ func _face(direction: Vector2) -> void:
 		facing = "right" if direction.x > 0.0 else "left"
 	else:
 		facing = "down" if direction.y > 0.0 else "up"
+	if _side_view and (facing == "left" or facing == "right"):
+		_anim.flip_h = facing == "left"
 
 
 func _play(action: String) -> void:

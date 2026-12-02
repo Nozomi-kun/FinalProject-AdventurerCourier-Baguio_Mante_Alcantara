@@ -20,6 +20,7 @@ scene_path = "res://Scenes/Levels/level_3_stonehaven.tscn"
 enemy_health_mult = 1.05
 enemy_damage_mult = 1.1
 enemy_speed_mult = 1.05
+extra_enemies_per_zone = 3
 recommended_weapon_tier = 2
 recommended_armor_tier = 2
 recommended_potions = 2

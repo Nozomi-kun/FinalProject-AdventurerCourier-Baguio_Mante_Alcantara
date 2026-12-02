@@ -34,6 +34,7 @@ func _ready() -> void:
 	add_to_group(&"pause_menu")
 	_root.hide()
 	_add_character_button()
+	_add_settings_button()
 	GameSettings.ensure_loaded()
 	# Closing a quit button on web/phones: the browser tab or the OS owns that.
 	_quit_button.visible = not (OS.has_feature("web") or OS.has_feature("mobile"))
@@ -92,6 +93,20 @@ func _add_character_button() -> void:
 	button.pressed.connect(func() -> void:
 		close_menu()
 		CharacterMenu.open())
+
+
+# Pause > Settings opens the volume / fullscreen / screen shake window (SettingsWindow).
+func _add_settings_button() -> void:
+	var buttons: Control = _resume.get_parent()
+	var button := Button.new()
+	button.text = "Settings"
+	button.custom_minimum_size = Vector2(0, 24)
+	buttons.add_child(button)
+	buttons.move_child(button, _controls_button.get_index())  # right above Controls
+	# Close does the same as Resume, so Settings takes its slot and the window stays on screen
+	# (it is already almost the full 270 px viewport height).
+	_close_button.visible = false
+	button.pressed.connect(_show_only.bind(_settings))
 
 
 # Public so the HUD button (via the "pause_menu" group) and other scenes can open it.

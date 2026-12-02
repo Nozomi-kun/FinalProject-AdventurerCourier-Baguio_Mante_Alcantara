@@ -80,6 +80,10 @@ func request(slot: int) -> void:
 			_bash(data)
 		"fireball":
 			_fireball(data)
+		"chain":
+			if not _chain_lightning(data):
+				_cooldowns[slot] = 0.0  # nothing in reach: the cast fizzles for free
+				return
 	skill_used.emit(slot, data.id)
 
 
@@ -139,6 +143,76 @@ func _fireball(data: SkillData) -> void:
 			func(enemy: Node2D) -> void:
 				AudioManager.play_sfx(&"fireball_hit")
 				_hit(enemy, damage, 0.0))
+
+
+# Chain Lightning: strikes the nearest enemy in reach (preferring the facing side), then jumps to
+# the closest unhit enemy within chain_range of the last one. Each jump hits JUMP_FALLOFF softer.
+# Returns false when there is nothing to hit so the cooldown is not wasted.
+const JUMP_FALLOFF: float = 0.8
+const JUMP_DELAY: float = 0.09
+
+func _chain_lightning(data: SkillData) -> bool:
+	var first: Node2D = _first_chain_target(data.range_px)
+	if first == null:
+		return false
+	var damage: float = weapon_damage * data.damage_multiplier
+	var targets: Array[Node2D] = [first]
+	while targets.size() < data.chain_count + 1:
+		var next: Node2D = _nearest_unhit(targets[-1].global_position, data.chain_range, targets)
+		if next == null:
+			break
+		targets.append(next)
+	var from: Vector2 = _body_center() + _facing() * 8.0
+	var parent: Node = _player.get_parent()
+	for i: int in targets.size():
+		var target: Node2D = targets[i]
+		var strike_damage: float = damage * pow(JUMP_FALLOFF, float(i))
+		var start: Vector2 = from
+		# Staggered so the bolt visibly travels instead of hitting everyone at once.
+		get_tree().create_timer(JUMP_DELAY * float(i)).timeout.connect(func() -> void:
+			if not is_instance_valid(target) or not is_instance_valid(_player):
+				return
+			var end: Vector2 = target.global_position + Vector2(0.0, -10.0)
+			LightningBolt.spawn(parent, start, end)
+			AudioManager.play_sfx(&"lightning_cast", 0.0, 1.0 + 0.08 * float(i))
+			_hit(target, strike_damage, data.stun_time))
+		from = target.global_position + Vector2(0.0, -10.0)
+	return true
+
+
+func _first_chain_target(reach: float) -> Node2D:
+	var facing: Vector2 = _facing()
+	var best: Node2D = null
+	var best_score: float = INF
+	for enemy: Node2D in _enemies_in_range(reach):
+		if _is_dead(enemy):
+			continue
+		var to_enemy: Vector2 = _player.global_position.direction_to(enemy.global_position)
+		# Distance, with enemies behind Rowan penalised so a stray wolf does not steal the bolt.
+		var score: float = _player.global_position.distance_to(enemy.global_position) + (30.0 if to_enemy.dot(facing) < 0.0 else 0.0)
+		if score < best_score:
+			best_score = score
+			best = enemy
+	return best
+
+
+func _nearest_unhit(origin: Vector2, max_distance: float, exclude: Array[Node2D]) -> Node2D:
+	var best: Node2D = null
+	var best_distance: float = max_distance
+	for node: Node in get_tree().get_nodes_in_group("enemies"):
+		var enemy: Node2D = node as Node2D
+		if enemy == null or not enemy.visible or exclude.has(enemy) or _is_dead(enemy):
+			continue
+		var distance: float = origin.distance_to(enemy.global_position)
+		if distance <= best_distance:
+			best_distance = distance
+			best = enemy
+	return best
+
+
+func _is_dead(enemy: Node2D) -> bool:
+	var typed: Enemy = enemy as Enemy
+	return typed != null and typed.state == Enemy.State.DEAD
 
 
 func _enemies_in_range(range_px: float) -> Array[Node2D]:

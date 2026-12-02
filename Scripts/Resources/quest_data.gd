@@ -6,7 +6,7 @@ extends Resource
 @export var id: StringName = &""
 @export var title: String = ""
 @export var destination: String = ""
-@export_enum("Easy", "Normal", "Hard", "Brutal") var difficulty: String = "Easy"
+@export_enum("Easy", "Normal", "Hard", "Brutal", "Nightmare") var difficulty: String = "Easy"
 @export_multiline var description: String = ""
 ## Mira's briefing, shown as dialogue after Accept.
 @export var briefing: PackedStringArray = PackedStringArray()
@@ -26,6 +26,9 @@ extends Resource
 @export_range(0.5, 3.0, 0.05) var enemy_health_mult: float = 1.0
 @export_range(0.5, 3.0, 0.05) var enemy_damage_mult: float = 1.0
 @export_range(0.5, 2.0, 0.05) var enemy_speed_mult: float = 1.0
+## Extra regular enemies added to EVERY ambush zone of this quest (copies of the zone's own
+## non-boss enemies), so later stages feel more crowded. 0 = the level exactly as built.
+@export_range(0, 12) var extra_enemies_per_zone: int = 0
 @export_group("Gear check")
 ## Metal tier (ItemData.tier: 0 starter, 1 Bronze ... 6 Celestial) the quest is balanced around.
 ## The Quest Board compares these with what Rowan wears and nudges him towards Bram's shop.

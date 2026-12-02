@@ -15,7 +15,6 @@ const FAIL_DELAY: float = 1.8
 const NO_POTION_BONUS: int = 40
 const DEFEAT_GOLD_LOSS: float = 0.10
 const LETTER_DAMAGE_PER_HIT: float = 0.15
-const LETTER_FIX_PER_POTION: float = 0.2
 const MULT_PRISTINE: float = 1.25
 const MULT_GOOD: float = 1.0
 const MULT_DAMAGED: float = 0.5
@@ -55,6 +54,7 @@ var _letter_condition: float = 1.0
 
 func _ready() -> void:
 	AudioManager.stop_music()  # music is only for the main menu and the guild lobby
+	AudioManager.play_ambience([&"town"])  # quiet looping bed for this area
 	if GameState.active_quest != quest_id:
 		GameState.accept_quest(quest_id)  # running this scene straight from the editor (F6)
 	_start_level = GameState.level
@@ -197,7 +197,6 @@ func _on_potion_collected(pickup: PotionPickup) -> void:
 func _on_player_potions_changed(count: int) -> void:
 	if count < _last_potions:
 		_potions_used = true  # forfeits the no-potion bonus
-		_set_letter_condition(_letter_condition + LETTER_FIX_PER_POTION)
 	_last_potions = count
 	GameState.set_potions(count)  # GameState stays the single source of truth
 
