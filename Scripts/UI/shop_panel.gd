@@ -181,6 +181,8 @@ func _stat_text(item: ItemData) -> String:
 			var text: String = "Defense %d" % int(item.defense)
 			if current != null and current != item:
 				text += "  (%+d)" % int(item.defense - current.defense)
+			if item.defense > 0.0:
+				text += "  -  letter damage -%d%%" % roundi(GameState.letter_protection(item.defense) * 100.0)
 			return text
 		_:
 			return "Heals %d  -  you carry %d/%d" % [int(item.heal), GameState.potions, GameState.MAX_POTIONS]

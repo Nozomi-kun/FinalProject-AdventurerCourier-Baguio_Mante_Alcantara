@@ -46,7 +46,7 @@ shader_parameter/sweep_time = 1.1
 shader_parameter/band_width = 0.1
 shader_parameter/strength = 0.7
 
-[node name="Main" type="Control" unique_id=162540405]
+[node name="Main" type="Control" unique_id=680960154]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,7 +56,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_menu")
 
-[node name="SkyFill" type="ColorRect" parent="." unique_id=203675700]
+[node name="SkyFill" type="ColorRect" parent="." unique_id=242297284]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,101 +66,101 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.306, 0.502, 0.737, 1)
 
-[node name="World" type="Node2D" parent="." unique_id=151707880]
+[node name="World" type="Node2D" parent="." unique_id=783151873]
 
-[node name="Sky" type="Sprite2D" parent="World" unique_id=1922838652]
+[node name="Sky" type="Sprite2D" parent="World" unique_id=830488886]
 texture = ExtResource("t_sky")
 centered = false
 metadata/depth = 0.0
 
-[node name="Shafts" type="Sprite2D" parent="World" unique_id=562338201]
+[node name="Shafts" type="Sprite2D" parent="World" unique_id=1803028780]
 material = SubResource("Mat_add")
 texture = ExtResource("t_shafts")
 centered = false
 metadata/depth = 0.05
 
-[node name="CloudsFar" type="Sprite2D" parent="World" unique_id=193912452]
+[node name="CloudsFar" type="Sprite2D" parent="World" unique_id=1449422899]
 texture = ExtResource("t_clouds_far")
 centered = false
 script = ExtResource("3_scroll")
 speed = 1.2
 metadata/depth = 0.1
 
-[node name="MountainsFar" type="Sprite2D" parent="World" unique_id=834808971]
+[node name="MountainsFar" type="Sprite2D" parent="World" unique_id=509617153]
 texture = ExtResource("t_mountains_far")
 centered = false
 metadata/depth = 0.15
 
-[node name="CloudsMid" type="Sprite2D" parent="World" unique_id=1270181069]
+[node name="CloudsMid" type="Sprite2D" parent="World" unique_id=1585258366]
 texture = ExtResource("t_clouds_mid")
 centered = false
 script = ExtResource("3_scroll")
 speed = 2.4
 metadata/depth = 0.2
 
-[node name="MountainsMid" type="Sprite2D" parent="World" unique_id=290348968]
+[node name="MountainsMid" type="Sprite2D" parent="World" unique_id=652056777]
 texture = ExtResource("t_mountains_mid")
 centered = false
 metadata/depth = 0.25
 
-[node name="Birds" type="Node2D" parent="World" unique_id=854302034]
+[node name="Birds" type="Node2D" parent="World" unique_id=870167806]
 script = ExtResource("7_birds")
 bird_texture = ExtResource("t_bird")
 metadata/depth = 0.2
 
-[node name="CloudsNear" type="Sprite2D" parent="World" unique_id=1941169694]
+[node name="CloudsNear" type="Sprite2D" parent="World" unique_id=1819851570]
 texture = ExtResource("t_clouds_near")
 centered = false
 script = ExtResource("3_scroll")
 speed = 3.6
 metadata/depth = 0.3
 
-[node name="Forest" type="Sprite2D" parent="World" unique_id=13239391]
+[node name="Forest" type="Sprite2D" parent="World" unique_id=955055036]
 texture = ExtResource("t_forest")
 centered = false
 metadata/depth = 0.35
 
-[node name="HillCastle" type="Sprite2D" parent="World" unique_id=572359517]
+[node name="HillCastle" type="Sprite2D" parent="World" unique_id=1121367885]
 texture = ExtResource("t_hill_castle")
 centered = false
 metadata/depth = 0.5
 
-[node name="Flag1" type="Sprite2D" parent="World/HillCastle" unique_id=1163854564]
+[node name="Flag1" type="Sprite2D" parent="World/HillCastle" unique_id=787419895]
 position = Vector2(151, 9)
 texture = ExtResource("t_flag")
 centered = false
 hframes = 3
 script = ExtResource("4_frames")
 
-[node name="Flag2" type="Sprite2D" parent="World/HillCastle" unique_id=944554263]
+[node name="Flag2" type="Sprite2D" parent="World/HillCastle" unique_id=1487049842]
 position = Vector2(134, 30)
 texture = ExtResource("t_flag")
 centered = false
 hframes = 3
 script = ExtResource("4_frames")
 
-[node name="Flag3" type="Sprite2D" parent="World/HillCastle" unique_id=718993248]
+[node name="Flag3" type="Sprite2D" parent="World/HillCastle" unique_id=251263134]
 position = Vector2(168, 35)
 texture = ExtResource("t_flag")
 centered = false
 hframes = 3
 script = ExtResource("4_frames")
 
-[node name="Flag4" type="Sprite2D" parent="World/HillCastle" unique_id=740569036]
+[node name="Flag4" type="Sprite2D" parent="World/HillCastle" unique_id=1557406804]
 position = Vector2(118, 46)
 texture = ExtResource("t_flag")
 centered = false
 hframes = 3
 script = ExtResource("4_frames")
 
-[node name="Flag5" type="Sprite2D" parent="World/HillCastle" unique_id=535936953]
+[node name="Flag5" type="Sprite2D" parent="World/HillCastle" unique_id=1992708844]
 position = Vector2(184, 48)
 texture = ExtResource("t_flag")
 centered = false
 hframes = 3
 script = ExtResource("4_frames")
 
-[node name="Motes" type="CPUParticles2D" parent="World" unique_id=2060196290]
+[node name="Motes" type="CPUParticles2D" parent="World" unique_id=480643305]
 position = Vector2(140, 90)
 amount = 28
 texture = ExtResource("t_mote")
@@ -176,12 +176,12 @@ initial_velocity_max = 6.0
 color_ramp = SubResource("Grad_motes")
 metadata/depth = 0.6
 
-[node name="Cliff" type="Sprite2D" parent="World" unique_id=2131831684]
+[node name="Cliff" type="Sprite2D" parent="World" unique_id=354991421]
 texture = ExtResource("t_cliff")
 centered = false
 metadata/depth = 1.0
 
-[node name="Hero" type="Sprite2D" parent="World/Cliff" unique_id=952952333]
+[node name="Hero" type="Sprite2D" parent="World/Cliff" unique_id=116638462]
 position = Vector2(11, 51)
 texture = ExtResource("10_rowan")
 centered = false
@@ -189,7 +189,7 @@ region_enabled = true
 region_rect = Rect2(0, 192, 64, 64)
 script = ExtResource("5_region")
 
-[node name="TuftA" type="Sprite2D" parent="World/Cliff" unique_id=2082206299]
+[node name="TuftA" type="Sprite2D" parent="World/Cliff" unique_id=1899579757]
 position = Vector2(24, 97)
 texture = ExtResource("t_tuft_a")
 centered = false
@@ -198,7 +198,7 @@ script = ExtResource("6_sway")
 max_degrees = 2.5
 speed = 0.5
 
-[node name="TuftB" type="Sprite2D" parent="World/Cliff" unique_id=266798467]
+[node name="TuftB" type="Sprite2D" parent="World/Cliff" unique_id=664849034]
 position = Vector2(62, 97)
 texture = ExtResource("t_tuft_b")
 centered = false
@@ -207,7 +207,7 @@ script = ExtResource("6_sway")
 max_degrees = 2.5
 speed = 0.42
 
-[node name="PineMid" type="Sprite2D" parent="World" unique_id=1055915583]
+[node name="PineMid" type="Sprite2D" parent="World" unique_id=2027333185]
 position = Vector2(196, 140)
 texture = ExtResource("t_pine_mid")
 centered = false
@@ -217,7 +217,7 @@ max_degrees = 0.7
 speed = 0.38
 metadata/depth = 1.3
 
-[node name="PineBig" type="Sprite2D" parent="World" unique_id=191160905]
+[node name="PineBig" type="Sprite2D" parent="World" unique_id=21797212]
 position = Vector2(224, 142)
 texture = ExtResource("t_pine_big")
 centered = false
@@ -227,7 +227,7 @@ max_degrees = 0.6
 speed = 0.32
 metadata/depth = 1.3
 
-[node name="PineSmall" type="Sprite2D" parent="World" unique_id=857135170]
+[node name="PineSmall" type="Sprite2D" parent="World" unique_id=1622511926]
 position = Vector2(250, 140)
 texture = ExtResource("t_pine_small")
 centered = false
@@ -236,7 +236,7 @@ script = ExtResource("6_sway")
 max_degrees = 0.9
 metadata/depth = 1.3
 
-[node name="Vignette" type="TextureRect" parent="." unique_id=1958325760]
+[node name="Vignette" type="TextureRect" parent="." unique_id=741258090]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -247,7 +247,7 @@ mouse_filter = 2
 texture = ExtResource("t_vignette")
 expand_mode = 1
 
-[node name="TitleSlot" type="Control" parent="." unique_id=1178029578]
+[node name="TitleSlot" type="Control" parent="." unique_id=1377374511]
 anchors_preset = 0
 offset_left = 12.0
 offset_top = 8.0
@@ -255,7 +255,7 @@ offset_right = 212.0
 offset_bottom = 92.0
 mouse_filter = 2
 
-[node name="Title" type="TextureRect" parent="TitleSlot" unique_id=1049504950]
+[node name="Title" type="TextureRect" parent="TitleSlot" unique_id=1564639338]
 material = SubResource("Mat_title")
 layout_mode = 0
 offset_right = 196.0
@@ -264,7 +264,7 @@ mouse_filter = 2
 texture = ExtResource("t_title_logo")
 expand_mode = 1
 
-[node name="Menu" type="VBoxContainer" parent="." unique_id=472615458]
+[node name="Menu" type="VBoxContainer" parent="." unique_id=318814374]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -279,32 +279,32 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 6
 
-[node name="ContinueButton" type="Button" parent="Menu" unique_id=1618496518]
+[node name="ContinueButton" type="Button" parent="Menu" unique_id=1493109681]
 custom_minimum_size = Vector2(128, 30)
 layout_mode = 2
 text = "CONTINUE"
 
-[node name="NewGameButton" type="Button" parent="Menu" unique_id=287576103]
+[node name="NewGameButton" type="Button" parent="Menu" unique_id=372878320]
 custom_minimum_size = Vector2(128, 30)
 layout_mode = 2
 text = "NEW GAME"
 
-[node name="HowToPlayButton" type="Button" parent="Menu" unique_id=1755559040]
+[node name="HowToPlayButton" type="Button" parent="Menu" unique_id=1725836480]
 custom_minimum_size = Vector2(128, 30)
 layout_mode = 2
 text = "HOW TO PLAY"
 
-[node name="OptionsButton" type="Button" parent="Menu" unique_id=702280323]
+[node name="OptionsButton" type="Button" parent="Menu" unique_id=277725156]
 custom_minimum_size = Vector2(128, 30)
 layout_mode = 2
 text = "OPTIONS"
 
-[node name="QuitButton" type="Button" parent="Menu" unique_id=608323243]
+[node name="QuitButton" type="Button" parent="Menu" unique_id=1582054258]
 custom_minimum_size = Vector2(128, 30)
 layout_mode = 2
 text = "QUIT"
 
-[node name="VersionLabel" type="Label" parent="." unique_id=1352854658]
+[node name="VersionLabel" type="Label" parent="." unique_id=504589069]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -320,7 +320,7 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 text = "V0.1 PROTOTYPE"
 
-[node name="OptionsPanel" type="Control" parent="." unique_id=1578093673]
+[node name="OptionsPanel" type="Control" parent="." unique_id=813300274]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -329,7 +329,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("8_options")
 
-[node name="Dim" type="ColorRect" parent="OptionsPanel" unique_id=1993275158]
+[node name="Dim" type="ColorRect" parent="OptionsPanel" unique_id=881662889]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -338,7 +338,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.04, 0.03, 0.08, 0.6)
 
-[node name="Panel" type="PanelContainer" parent="OptionsPanel" unique_id=2004727709]
+[node name="Panel" type="PanelContainer" parent="OptionsPanel" unique_id=407958390]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -353,25 +353,25 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="OptionsPanel/Panel" unique_id=93527690]
+[node name="Margin" type="MarginContainer" parent="OptionsPanel/Panel" unique_id=1450796485]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="VBox" type="VBoxContainer" parent="OptionsPanel/Panel/Margin" unique_id=1211106146]
+[node name="VBox" type="VBoxContainer" parent="OptionsPanel/Panel/Margin" unique_id=36734028]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="OptionsPanel/Panel/Margin/VBox" unique_id=1673976713]
+[node name="TitleLabel" type="Label" parent="OptionsPanel/Panel/Margin/VBox" unique_id=1835002948]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_pixel_font")
 theme_override_font_sizes/font_size = 12
 text = "OPTIONS"
 horizontal_alignment = 1
 
-[node name="ControlsText" type="Label" parent="OptionsPanel/Panel/Margin/VBox" unique_id=133070786]
+[node name="ControlsText" type="Label" parent="OptionsPanel/Panel/Margin/VBox" unique_id=1846711521]
 visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_pixel_font")
@@ -388,20 +388,20 @@ Deliver the letter to the gate
 to finish each mission."
 autowrap_mode = 3
 
-[node name="Sliders" type="VBoxContainer" parent="OptionsPanel/Panel/Margin/VBox" unique_id=902814538]
+[node name="Sliders" type="VBoxContainer" parent="OptionsPanel/Panel/Margin/VBox" unique_id=729238519]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="MasterRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders" unique_id=181659438]
+[node name="MasterRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders" unique_id=1115709148]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow" unique_id=1950679409]
+[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow" unique_id=982392623]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
 text = "MASTER"
 
-[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow" unique_id=1888703080]
+[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow" unique_id=529649974]
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -409,22 +409,22 @@ size_flags_vertical = 4
 step = 5.0
 value = 80.0
 
-[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow" unique_id=356310509]
+[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MasterRow" unique_id=604320909]
 custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 text = "80"
 horizontal_alignment = 2
 
-[node name="MusicRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders" unique_id=1992767708]
+[node name="MusicRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders" unique_id=1814443925]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow" unique_id=1321947898]
+[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow" unique_id=397905379]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
 text = "MUSIC"
 
-[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow" unique_id=961248801]
+[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow" unique_id=1358993560]
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -432,22 +432,22 @@ size_flags_vertical = 4
 step = 5.0
 value = 80.0
 
-[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow" unique_id=1982668399]
+[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/MusicRow" unique_id=865729747]
 custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 text = "80"
 horizontal_alignment = 2
 
-[node name="SfxRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders" unique_id=1301720505]
+[node name="SfxRow" type="HBoxContainer" parent="OptionsPanel/Panel/Margin/VBox/Sliders" unique_id=356393076]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow" unique_id=1925342921]
+[node name="Label" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow" unique_id=56391684]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
 text = "SFX"
 
-[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow" unique_id=1276912287]
+[node name="Slider" type="HSlider" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow" unique_id=1734008657]
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -455,46 +455,46 @@ size_flags_vertical = 4
 step = 5.0
 value = 80.0
 
-[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow" unique_id=1648870540]
+[node name="Value" type="Label" parent="OptionsPanel/Panel/Margin/VBox/Sliders/SfxRow" unique_id=1854054699]
 custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 text = "80"
 horizontal_alignment = 2
 
-[node name="Grid" type="GridContainer" parent="OptionsPanel/Panel/Margin/VBox" unique_id=1528342063]
+[node name="Grid" type="GridContainer" parent="OptionsPanel/Panel/Margin/VBox" unique_id=647380801]
 layout_mode = 2
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="FullscreenButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=86792218]
+[node name="FullscreenButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=977323895]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 text = "FULLSCREEN"
 
-[node name="ShakeButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=1637283876]
+[node name="ShakeButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=181180745]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 text = "SCREEN SHAKE"
 
-[node name="HitNumbersButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=457427769]
+[node name="HitNumbersButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=1355212901]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 text = "HIT NUMBERS"
 
-[node name="BackButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=1591679096]
+[node name="BackButton" type="Button" parent="OptionsPanel/Panel/Margin/VBox/Grid" unique_id=367945565]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "BACK"
 
-[node name="CloseX" type="Button" parent="OptionsPanel" unique_id=313493064]
+[node name="CloseX" type="Button" parent="OptionsPanel" unique_id=1149600143]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -508,7 +508,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "X"
 
-[node name="ConfirmPanel" type="Control" parent="." unique_id=1212427012]
+[node name="ConfirmPanel" type="Control" parent="." unique_id=2067529917]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -516,7 +516,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="ConfirmPanel" unique_id=2073006002]
+[node name="Dim" type="ColorRect" parent="ConfirmPanel" unique_id=878890374]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -525,7 +525,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.04, 0.03, 0.08, 0.6)
 
-[node name="Panel" type="PanelContainer" parent="ConfirmPanel" unique_id=1395378113]
+[node name="Panel" type="PanelContainer" parent="ConfirmPanel" unique_id=1238713590]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -540,40 +540,40 @@ offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="ConfirmPanel/Panel" unique_id=1669216354]
+[node name="Margin" type="MarginContainer" parent="ConfirmPanel/Panel" unique_id=1285850529]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="VBox" type="VBoxContainer" parent="ConfirmPanel/Panel/Margin" unique_id=1241668732]
+[node name="VBox" type="VBoxContainer" parent="ConfirmPanel/Panel/Margin" unique_id=1624294038]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Message" type="Label" parent="ConfirmPanel/Panel/Margin/VBox" unique_id=259055975]
+[node name="Message" type="Label" parent="ConfirmPanel/Panel/Margin/VBox" unique_id=208605235]
 custom_minimum_size = Vector2(290, 0)
 layout_mode = 2
 text = "START A NEW GAME? YOUR SAVED PROGRESS WILL BE REPLACED."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="ConfirmPanel/Panel/Margin/VBox" unique_id=2068396987]
+[node name="Buttons" type="HBoxContainer" parent="ConfirmPanel/Panel/Margin/VBox" unique_id=1576644273]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="YesButton" type="Button" parent="ConfirmPanel/Panel/Margin/VBox/Buttons" unique_id=1559523423]
+[node name="YesButton" type="Button" parent="ConfirmPanel/Panel/Margin/VBox/Buttons" unique_id=1541694321]
 custom_minimum_size = Vector2(110, 28)
 layout_mode = 2
 text = "YES"
 
-[node name="NoButton" type="Button" parent="ConfirmPanel/Panel/Margin/VBox/Buttons" unique_id=475390302]
+[node name="NoButton" type="Button" parent="ConfirmPanel/Panel/Margin/VBox/Buttons" unique_id=164281346]
 custom_minimum_size = Vector2(110, 28)
 layout_mode = 2
 text = "NO"
 
-[node name="Fade" type="ColorRect" parent="." unique_id=1500225349]
+[node name="Fade" type="ColorRect" parent="." unique_id=1637250895]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

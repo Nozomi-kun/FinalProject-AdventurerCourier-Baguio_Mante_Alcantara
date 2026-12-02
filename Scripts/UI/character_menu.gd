@@ -302,7 +302,7 @@ func _build_stats() -> void:
 		["Experience", "%d / %s" % [GameState.xp, next_xp]],
 		["Max Health", str(int(GameState.max_health()))],
 		["Attack Damage", str(int(GameState.weapon_damage()))],
-		["Defense", str(int(GameState.armor_defense()))],
+		["Defense", "%d (letter -%d%%)" % [int(GameState.armor_defense()), roundi(GameState.letter_protection(GameState.armor_defense()) * 100.0)]],
 		["Potions", "%d / %d" % [GameState.potions, GameState.MAX_POTIONS]],
 		["Missions Done", str(missions)],
 		["Weapon", weapon.display_name if weapon != null else "-"],

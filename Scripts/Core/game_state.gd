@@ -22,6 +22,7 @@ const STARTING_GEMS: int = 0
 const STARTING_POTIONS: int = 1
 const BASE_HEALTH: float = 100.0
 # Total XP needed to reach level 1..5 (GDD, Game Progression).
+# Total XP needed to reach level i+1 (index = current level). Must have MAX_LEVEL entries.
 const XP_FOR_LEVEL: Array[int] = [0, 50, 120, 220, 350, 520, 740, 1010, 1340, 1740]
 const HEALTH_PER_LEVEL: float = 10.0
 const DAMAGE_PER_LEVEL: float = 1.0
@@ -77,6 +78,7 @@ var armor_id: StringName = STARTER_ARMOR
 var owned_items: Array[StringName] = [STARTER_WEAPON, STARTER_ARMOR]
 var completed_quests: Dictionary = {}  # quest id (String) -> times completed
 var active_quest: StringName = &""
+var _run_snapshot: Dictionary = {}  # wallet/XP/potions when the mission started; restored on restart
 var training_done: bool = false
 var equipped_skills: Array[StringName] = DEFAULT_SKILLS.duplicate()  # index 0 = slot 1
 var owned_skills: Array[StringName] = DEFAULT_SKILLS.duplicate()
@@ -271,6 +273,25 @@ func is_quest_unlocked(quest: QuestData) -> bool:
 
 func accept_quest(quest_id: StringName) -> void:
 	active_quest = quest_id
+	# Remember what the player owned at the start so a restart can forfeit everything earned since.
+	_run_snapshot = {"gold": gold, "gems": gems, "xp": xp, "level": level, "potions": potions}
+	quest_changed.emit()
+
+
+# Restart Mission: roll back every reward gained during this attempt (gold, gems, XP, level-ups,
+# potions used/found). The snapshot is kept, so restarting repeatedly always returns to the same state.
+func restart_active_quest() -> void:
+	if _run_snapshot.is_empty():
+		return
+	gold = _run_snapshot["gold"]
+	gems = _run_snapshot["gems"]
+	xp = _run_snapshot["xp"]
+	level = _run_snapshot["level"]
+	potions = _run_snapshot["potions"]
+	gold_changed.emit(gold)
+	gems_changed.emit(gems)
+	xp_changed.emit(xp, level)
+	potions_changed.emit(potions)
 	quest_changed.emit()
 
 
@@ -369,6 +390,26 @@ func weapon_damage() -> float:
 	var weapon: ItemData = get_item(weapon_id)
 	var base: float = weapon.damage if weapon != null else 12.0
 	return base + (level - 1) * DAMAGE_PER_LEVEL
+
+
+# Better armor protects the letter too: each point of defense cuts the letter's damage per hit by
+# 7%, up to 75% (Celestial Armor, defense 10, gives 70%). Levels multiply LETTER_DAMAGE_PER_HIT by
+# letter_damage_multiplier(); the UI shows letter_protection_percent() for a given defense.
+const LETTER_PROTECTION_PER_DEFENSE: float = 0.07
+const LETTER_PROTECTION_MAX: float = 0.75
+
+static func letter_protection(defense: float) -> float:
+	return minf(defense * LETTER_PROTECTION_PER_DEFENSE, LETTER_PROTECTION_MAX)
+
+
+func letter_damage_multiplier() -> float:
+	return 1.0 - letter_protection(armor_defense())
+
+
+# True while a delivery mission level (Scenes/Levels/level_N_*.tscn) is the running scene.
+func in_mission() -> bool:
+	var scene: Node = get_tree().current_scene
+	return active_quest != &"" and scene != null and scene.scene_file_path.get_file().begins_with("level_")
 
 
 func armor_defense() -> float:

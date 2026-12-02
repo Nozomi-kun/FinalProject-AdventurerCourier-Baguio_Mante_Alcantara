@@ -114,7 +114,7 @@ func _setup_player() -> void:
 
 func _on_player_took_hit(_amount: float, _from: Vector2) -> void:
 	if not _failed and not _delivered:
-		_set_letter_condition(_letter_condition - LETTER_DAMAGE_PER_HIT)
+		_set_letter_condition(_letter_condition - LETTER_DAMAGE_PER_HIT * GameState.letter_damage_multiplier())  # armor shields the letter
 
 
 func _set_letter_condition(value: float) -> void:
